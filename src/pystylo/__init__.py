@@ -7,9 +7,22 @@ under GPL-3.0-or-later. See the NOTICE file for attribution and citation.
 from __future__ import annotations
 
 from .corpus import Corpus, corpus_from_texts, load_corpus, make_ngrams, tokenize
-from .distances import DISTANCES, distance_matrix
-from .frequencies import cull, frequency_table, select_mfw, zscores
+from .distances import DISTANCES, distance_matrix, distances_from_matrices
+from .frequencies import (
+    cull,
+    frequency_table,
+    rank_features,
+    select_mfw,
+    table_for_features,
+    zscores,
+)
 from .analysis import StyloResult, stylo
+from .classification import (
+    ClassificationResult,
+    classify,
+    imposters,
+    rolling_classify,
+)
 
 __version__ = "0.1.0.dev0"
 
@@ -26,6 +39,13 @@ __all__ = [
     "select_mfw",
     "cull",
     "zscores",
+    "rank_features",
+    "table_for_features",
     "distance_matrix",
+    "distances_from_matrices",
     "DISTANCES",
+    "classify",
+    "rolling_classify",
+    "imposters",
+    "ClassificationResult",
 ]

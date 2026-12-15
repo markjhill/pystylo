@@ -82,3 +82,41 @@ def test_distance_matches(rname, pyname):
     assert np.allclose(
         ref.loc[docs, docs].values, d.loc[docs, docs].values, atol=1e-6, rtol=1e-4
     ), f"{rname} distance matrix diverges from stylo"
+
+
+def _train_test_split():
+    """Train on each author's text1, test on text2 — mirrors the R fixture."""
+    full = pystylo.load_corpus(CORPUS)
+    train = pystylo.Corpus({k: v for k, v in full.texts.items() if k.endswith("_text1")})
+    test = pystylo.Corpus({k: v for k, v in full.texts.items() if k.endswith("_text2")})
+    return train, test
+
+
+def test_classify_delta_distance_table_matches():
+    mfw = _mfw()
+    path = os.path.join(FIX, f"classify_delta_disttable_mfw{mfw}.csv")
+    if not os.path.exists(path):
+        pytest.skip("classify fixture absent")
+    ref = pd.read_csv(path, index_col=0)
+    train, test = _train_test_split()
+    res = pystylo.classify(train, test, mfw_min=mfw, mfw_max=mfw, distance="delta")
+    # Columns are labelled by class in R and by sample in pystylo; compare by
+    # position (training and test order are identical on both sides).
+    assert np.allclose(ref.values, res.distance_table.values, atol=1e-6, rtol=1e-4), (
+        "classify Delta distance table diverges from stylo"
+    )
+
+
+def test_classify_delta_predictions_match():
+    path = os.path.join(FIX, "classify_delta_predicted.csv")
+    if not os.path.exists(path):
+        pytest.skip("classify prediction fixture absent")
+    mfw = _mfw()
+    ref = pd.read_csv(path)
+    stylo_pred = dict(zip(ref["sample"], ref["predicted"]))
+    train, test = _train_test_split()
+    res = pystylo.classify(train, test, mfw_min=mfw, mfw_max=mfw, distance="delta")
+    for sample in res.predicted.index:
+        assert res.predicted[sample] == stylo_pred[sample], (
+            f"{sample}: pystylo said {res.predicted[sample]!r}, stylo said {stylo_pred[sample]!r}"
+        )

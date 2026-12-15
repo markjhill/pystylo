@@ -63,5 +63,46 @@ for (bm in base_measures) {
   cat(sprintf("%-20s %s\n", paste0("dist.", bm), res))
 }
 
+# ---------------------------------------------------------------------------
+# Supervised classification: classify() with the Delta method.
+# Train on each author's text1, test on each author's text2.
+# ---------------------------------------------------------------------------
+cls_root <- file.path(here, "_cls_tmp")
+prim <- file.path(cls_root, "primary_set")
+sec <- file.path(cls_root, "secondary_set")
+unlink(cls_root, recursive = TRUE)
+dir.create(prim, recursive = TRUE, showWarnings = FALSE)
+dir.create(sec, recursive = TRUE, showWarnings = FALSE)
+file.copy(file.path(corpus_dir, "authorA_text1.txt"), file.path(prim, "authorA_text1.txt"))
+file.copy(file.path(corpus_dir, "authorB_text1.txt"), file.path(prim, "authorB_text1.txt"))
+file.copy(file.path(corpus_dir, "authorA_text2.txt"), file.path(sec, "authorA_text2.txt"))
+file.copy(file.path(corpus_dir, "authorB_text2.txt"), file.path(sec, "authorB_text2.txt"))
+
+old_wd <- getwd()
+setwd(cls_root)
+res <- classify(
+  gui = FALSE,
+  training.corpus.dir = "primary_set",
+  test.corpus.dir = "secondary_set",
+  mfw.min = MFW, mfw.max = MFW,
+  distance.measure = "delta", classification.method = "delta",
+  corpus.lang = "English", analyzed.features = "w",
+  ngram.size = 1, preserve.case = FALSE
+)
+setwd(old_wd)
+
+# Distance table is test (rows) x training (cols); compared positionally.
+dt <- as.matrix(res$distance.table)
+write.csv(dt, file.path(out_dir, sprintf("classify_delta_disttable_mfw%d.csv", MFW)))
+pred <- data.frame(
+  sample = rownames(dt),
+  predicted = as.character(res$predicted),
+  expected = as.character(res$expected),
+  stringsAsFactors = FALSE
+)
+write.csv(pred, file.path(out_dir, "classify_delta_predicted.csv"), row.names = FALSE)
+unlink(cls_root, recursive = TRUE)
+cat("classify (delta)      ok\n")
+
 writeLines(as.character(MFW), file.path(out_dir, "MFW.txt"))
 cat("Fixtures written to", out_dir, "\n")

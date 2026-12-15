@@ -91,3 +91,39 @@ def zscores(freq_table: pd.DataFrame, *, ddof: int = 1) -> pd.DataFrame:
     mu = freq_table.mean(axis=0)
     sd = freq_table.std(axis=0, ddof=ddof).replace(0.0, 1.0)
     return (freq_table - mu) / sd
+
+
+def rank_features(corpus: CorpusLike) -> list:
+    """Return features ranked by total raw frequency across ``corpus``, ties
+    broken alphabetically — stylo's ``make.frequency.list`` order.
+
+    Used by the supervised classifier, which (by default) builds its feature
+    list from the training set alone.
+    """
+    texts = _texts(corpus)
+    total: Counter = Counter()
+    for toks in texts.values():
+        total.update(toks)
+    return sorted(total, key=lambda feat: (-total[feat], feat))
+
+
+def table_for_features(corpus: CorpusLike, features, *, relative: bool = True) -> pd.DataFrame:
+    """Build a documents x features table using the given ``features`` list and
+    order (features absent from a document are 0).
+
+    Relative frequencies are percentages of each document's full token length
+    (count / length * 100), matching stylo. This is how the training and test
+    sets are projected onto a shared, training-derived feature list.
+    """
+    texts = _texts(corpus)
+    counts = {name: Counter(toks) for name, toks in texts.items()}
+    df = (
+        pd.DataFrame.from_dict(counts, orient="index")
+        .reindex(columns=list(features))
+        .fillna(0.0)
+    )
+    df = df.loc[list(texts.keys())]
+    if relative:
+        lengths = pd.Series({name: max(sum(c.values()), 1) for name, c in counts.items()})
+        df = df.div(lengths, axis=0) * 100.0
+    return df
