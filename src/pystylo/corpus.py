@@ -10,9 +10,10 @@ from __future__ import annotations
 
 import glob
 import os
+import random
 import re
 from dataclasses import dataclass
-from typing import Dict, List, Mapping, Sequence
+from typing import Dict, List, Mapping, Optional, Sequence
 
 # Runs of Unicode letters only (drops digits, punctuation and whitespace).
 # This matches stylo's default English word tokenisation closely enough for a
@@ -82,6 +83,51 @@ class Corpus:
 def corpus_from_texts(mapping: Mapping[str, str], **tok) -> Corpus:
     """Build a :class:`Corpus` from a ``{name: raw_text}`` mapping."""
     return Corpus({name: tokenize(raw, **tok) for name, raw in mapping.items()})
+
+
+def sample_corpus(
+    corpus: "Corpus",
+    sample_size: int,
+    *,
+    sampling: str = "normal",
+    overlap: int = 0,
+    number_of_samples: Optional[int] = None,
+    random_state: Optional[int] = None,
+) -> "Corpus":
+    """Split each document into fixed-length samples, as stylo's sampling does.
+
+    ``sampling="normal"`` takes consecutive blocks of ``sample_size`` tokens
+    (step ``sample_size - overlap``), dropping a short final remainder.
+    ``sampling="random"`` draws ``number_of_samples`` blocks per document (without
+    replacement where possible), seeded by ``random_state``.
+
+    Each sample is named ``"<doc>_<i>"``, so the class label (the text before the
+    first underscore) is preserved. Documents shorter than ``sample_size`` yield
+    no samples.
+    """
+    if sample_size <= 0:
+        raise ValueError("sample_size must be positive")
+    if sampling not in ("normal", "random"):
+        raise ValueError("sampling must be 'normal' or 'random'")
+    step = max(1, sample_size - overlap)
+    rng = random.Random(random_state)
+
+    out: Dict[str, List[str]] = {}
+    for name, toks in corpus.texts.items():
+        if len(toks) < sample_size:
+            continue
+        starts = [i * step for i in range((len(toks) - sample_size) // step + 1)]
+        if sampling == "random":
+            k = number_of_samples or len(starts)
+            starts = sorted(rng.sample(starts, k)) if k <= len(starts) else [
+                rng.choice(starts) for _ in range(k)
+            ]
+        for idx, s in enumerate(starts, 1):
+            out[f"{name}_{idx}"] = toks[s : s + sample_size]
+
+    if not out:
+        raise ValueError(f"no document is at least sample_size={sample_size} tokens long")
+    return Corpus(out)
 
 
 def load_corpus(

@@ -81,6 +81,10 @@ def build_gui(corpus: Optional[Corpus] = None):
     cull_max = widgets.BoundedIntText(value=100, min=0, max=100, description="cull max %:")
     distance = widgets.Dropdown(options=_MEASURES, value="delta", description="distance:")
     analysis = widgets.Dropdown(options=_ANALYSES, value=_ANALYSES[0], description="analysis:")
+    classifier = widgets.Dropdown(
+        options=["delta", "knn", "svm", "naivebayes", "nsc"], value="delta",
+        description="classifier:",
+    )
     preserve_case = widgets.Checkbox(value=False, description="preserve case")
     run = widgets.Button(description="Run", button_style="primary", icon="play")
     out = widgets.Output()
@@ -137,12 +141,13 @@ def build_gui(corpus: Optional[Corpus] = None):
                     cv = _cls.cross_validate(
                         src,
                         mfw_min=mfw_min.value, mfw_max=mfw_max.value, mfw_incr=mfw_incr.value,
-                        method="loo", distance=distance.value,
+                        method="loo", distance=distance.value, classifier=classifier.value,
                         culling_min=cull_min.value, culling_max=cull_max.value,
                         analyzed_features=features.value, ngram_size=ngram.value,
                         preserve_case=preserve_case.value,
                     )
-                    print(f"Leave-one-out over MFW {cv.mfw_values[0]}–{cv.mfw_values[-1]}: "
+                    print(f"Leave-one-out ({classifier.value}) over MFW "
+                          f"{cv.mfw_values[0]}–{cv.mfw_values[-1]}: "
                           f"best {cv.best_mfw} MFW at {cv.best_accuracy * 100:.1f}%")
                     _plt.plot_cv_accuracy(cv)
                     plt.show()
@@ -190,6 +195,7 @@ def build_gui(corpus: Optional[Corpus] = None):
         widgets.HBox([mfw_min, mfw_max, mfw_incr]),
         widgets.HBox([cull_min, cull_max]),
         widgets.HBox([distance, analysis]),
+        widgets.HBox([classifier]),
         run,
         out,
     ])

@@ -6,7 +6,7 @@ under GPL-3.0-or-later. See the NOTICE file for attribution and citation.
 
 from __future__ import annotations
 
-from .corpus import Corpus, corpus_from_texts, load_corpus, make_ngrams, tokenize
+from .corpus import Corpus, corpus_from_texts, load_corpus, make_ngrams, sample_corpus, tokenize
 from .distances import DISTANCES, distance_matrix, distances_from_matrices
 from .frequencies import (
     cull,
@@ -40,6 +40,7 @@ __all__ = [
     "make_ngrams",
     "load_corpus",
     "corpus_from_texts",
+    "sample_corpus",
     "frequency_table",
     "select_mfw",
     "cull",

@@ -101,6 +101,60 @@ class CVResult:
         )
 
 
+#: Classifier methods pystylo supports (stylo's ``classification.method``).
+CLASSIFIERS = ("delta", "knn", "svm", "naivebayes", "nsc")
+
+
+def _feature_tables(tr, te, features, *, mfw_max, culling_min, culling_max):
+    """Build the training/test relative-frequency tables for ``features``, cull
+    the combined table if asked (stylo's ``culling.of.all.samples = TRUE``), and
+    keep the top ``mfw_max`` columns."""
+    tr_tab = table_for_features(tr, features)
+    te_tab = table_for_features(te, features)
+    if culling_min and culling_min > 0:
+        kept = cull(pd.concat([tr_tab, te_tab]), culling_min, culling_max).columns
+        tr_tab = tr_tab.loc[:, kept]
+        te_tab = te_tab.loc[:, kept]
+    n = min(mfw_max, tr_tab.shape[1])
+    return tr_tab.iloc[:, :n], te_tab.iloc[:, :n]
+
+
+def _ml_predict(tr_tab, te_tab, method, *, k_value, svm_kernel, svm_cost, nsc_shrink_threshold):
+    """Predict test labels with a scikit-learn classifier, mirroring stylo's
+    non-Delta methods. Feature preparation (MFW ranking, relative frequencies) is
+    pystylo's; only the classifier head is scikit-learn, so these match stylo in
+    behaviour but are not bit-for-bit identical.
+
+      * ``knn``        -> Euclidean k-NN on relative frequencies (stylo: class::knn);
+      * ``svm``        -> linear SVC with feature scaling (stylo: e1071 scale=TRUE);
+      * ``naivebayes`` -> Gaussian NB (stylo: e1071::naiveBayes);
+      * ``nsc``        -> nearest (shrunken) centroid (stylo: pamr).
+    """
+    from sklearn.naive_bayes import GaussianNB
+    from sklearn.neighbors import KNeighborsClassifier, NearestCentroid
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+    from sklearn.svm import SVC
+
+    X_tr, X_te = tr_tab.values, te_tab.values
+    y_tr = _labels(tr_tab.index)
+    m = method.lower()
+    if m == "knn":
+        clf = KNeighborsClassifier(n_neighbors=min(k_value, len(y_tr)))
+    elif m == "svm":
+        clf = make_pipeline(StandardScaler(), SVC(kernel=svm_kernel, C=svm_cost))
+    elif m in ("naivebayes", "nb"):
+        clf = GaussianNB()
+    elif m == "nsc":
+        clf = NearestCentroid(shrink_threshold=nsc_shrink_threshold or None)
+    else:
+        raise ValueError(
+            f"unknown method {method!r}; use one of {CLASSIFIERS}"
+        )
+    clf.fit(X_tr, y_tr)
+    return list(clf.predict(X_te))
+
+
 def _nn_classify(
     tr: Corpus,
     te: Corpus,
@@ -112,22 +166,29 @@ def _nn_classify(
     culling_min: float,
     culling_max: float,
     no_of_candidates: int,
+    method: str = "delta",
+    k_value: int = 1,
+    svm_kernel: str = "linear",
+    svm_cost: float = 1.0,
+    nsc_shrink_threshold: float = 0.0,
 ):
-    """Core training→test 1-NN classification shared by classify / rolling."""
-    tr_tab = table_for_features(tr, features)
-    te_tab = table_for_features(te, features)
+    """Train→test classification shared by classify / rolling / cross-validation.
 
-    # Culling (stylo default culling.of.all.samples = TRUE: cull the combined
-    # table, then split). Default culling of 0 keeps everything.
-    if culling_min and culling_min > 0:
-        kept = cull(pd.concat([tr_tab, te_tab]), culling_min, culling_max).columns
-        tr_tab = tr_tab.loc[:, kept]
-        te_tab = te_tab.loc[:, kept]
+    ``method="delta"`` is the parity-verified nearest-neighbour Delta classifier;
+    the others (knn/svm/naivebayes/nsc) are scikit-learn-backed. Returns the same
+    tuple shape for every method; for non-Delta methods the ranking, scores and
+    distance table are empty."""
+    tr_tab, te_tab = _feature_tables(
+        tr, te, features, mfw_max=mfw_max, culling_min=culling_min, culling_max=culling_max
+    )
 
-    # Most-frequent-words band: the top `mfw_max` features.
-    n = min(mfw_max, tr_tab.shape[1])
-    tr_tab = tr_tab.iloc[:, :n]
-    te_tab = te_tab.iloc[:, :n]
+    if method.lower() != "delta":
+        preds = _ml_predict(
+            tr_tab, te_tab, method, k_value=k_value, svm_kernel=svm_kernel,
+            svm_cost=svm_cost, nsc_shrink_threshold=nsc_shrink_threshold,
+        )
+        empty = pd.DataFrame(index=list(te_tab.index))
+        return preds, [], [], empty, list(te_tab.index), list(tr_tab.columns)
 
     # z-scores (training stats by default, else over both sets).
     if not z_scores_both_sets:
@@ -167,6 +228,11 @@ def classify(
     mfw_min: int = 100,
     mfw_max: int = 100,
     distance: str = "delta",
+    method: str = "delta",
+    k_value: int = 1,
+    svm_kernel: str = "linear",
+    svm_cost: float = 1.0,
+    nsc_shrink_threshold: float = 0.0,
     culling_min: float = 0,
     culling_max: float = 100,
     z_scores_both_sets: bool = False,
@@ -177,7 +243,7 @@ def classify(
     lang: str = "English",
     preserve_case: bool = False,
 ) -> ClassificationResult:
-    """Classify each test document by its nearest training document.
+    """Classify each test document against the training set.
 
     ``training`` and ``test`` may each be a :class:`Corpus`, a directory of
     ``.txt`` files, or a ``{name: raw_text}`` mapping. Class labels are taken
@@ -185,6 +251,12 @@ def classify(
     names mirror stylo. ``mfw_max`` sets the size of the most-frequent-words band
     (the top features); a single setting is used (band iteration via an
     increment is not looped here).
+
+    ``method`` is the classifier (stylo's ``classification.method``): ``"delta"``
+    (default, the parity-verified nearest-neighbour Delta classifier, using
+    ``distance``) or one of the scikit-learn-backed ``"knn"`` / ``"svm"`` /
+    ``"naivebayes"`` / ``"nsc"``. For the non-Delta methods the returned ranking,
+    scores and distance table are empty.
     """
     tok = dict(features=analyzed_features, ngram_size=ngram_size, lang=lang, preserve_case=preserve_case)
     tr = _coerce(training, tok, "training")
@@ -193,7 +265,9 @@ def classify(
     features = rank_features(tr)[:mfw_list_cutoff]
     preds, rankings, scores, dist_df, test_index, used = _nn_classify(
         tr, te, features,
-        mfw_max=mfw_max, distance=distance,
+        mfw_max=mfw_max, distance=distance, method=method,
+        k_value=k_value, svm_kernel=svm_kernel, svm_cost=svm_cost,
+        nsc_shrink_threshold=nsc_shrink_threshold,
         z_scores_both_sets=z_scores_both_sets,
         culling_min=culling_min, culling_max=culling_max,
         no_of_candidates=no_of_candidates,
@@ -219,7 +293,7 @@ def classify(
         confusion_matrix=confusion,
         features=used,
         params=dict(
-            mfw_min=mfw_min, mfw_max=mfw_max, distance=distance,
+            mfw_min=mfw_min, mfw_max=mfw_max, distance=distance, method=method,
             culling_min=culling_min, culling_max=culling_max,
             z_scores_both_sets=z_scores_both_sets,
         ),
@@ -234,6 +308,11 @@ def rolling_classify(
     slice_overlap: int = 0,
     mfw_max: int = 100,
     distance: str = "delta",
+    method: str = "delta",
+    k_value: int = 1,
+    svm_kernel: str = "linear",
+    svm_cost: float = 1.0,
+    nsc_shrink_threshold: float = 0.0,
     culling_min: float = 0,
     culling_max: float = 100,
     z_scores_both_sets: bool = False,
@@ -246,8 +325,11 @@ def rolling_classify(
     """Slide a window over a single test text and classify each window against
     the training set (stylo's ``rolling.classify``).
 
-    ``test_text`` is a raw string or a list of tokens. Returns a DataFrame with
-    one row per window: its start-token index and the predicted class.
+    ``test_text`` is a raw string or a list of tokens. ``method`` selects the
+    classifier (``"delta"`` default, or ``"knn"`` / ``"svm"`` / ``"naivebayes"``
+    / ``"nsc"`` — the Sister Peg study used rolling SVM). Returns a DataFrame with
+    one row per window: its start-token index, the predicted class, and (for the
+    Delta method) the nearest-training distance.
     """
     tok = dict(features=analyzed_features, ngram_size=ngram_size, lang=lang, preserve_case=preserve_case)
     tr = _coerce(training, tok, "training")
@@ -271,17 +353,19 @@ def rolling_classify(
     features = rank_features(tr)[:mfw_list_cutoff]
     preds, _, scores, _, test_index, _ = _nn_classify(
         tr, te, features,
-        mfw_max=mfw_max, distance=distance,
+        mfw_max=mfw_max, distance=distance, method=method,
+        k_value=k_value, svm_kernel=svm_kernel, svm_cost=svm_cost,
+        nsc_shrink_threshold=nsc_shrink_threshold,
         z_scores_both_sets=z_scores_both_sets,
         culling_min=culling_min, culling_max=culling_max,
         no_of_candidates=1,
     )
+    if scores and len(scores) == len(preds):
+        nearest = [s[0] for s in scores]
+    else:  # non-Delta methods expose no nearest-neighbour distance
+        nearest = [float("nan")] * len(preds)
     return pd.DataFrame(
-        {
-            "start_token": starts,
-            "predicted": preds,
-            "nearest_distance": [s[0] for s in scores],
-        },
+        {"start_token": starts, "predicted": preds, "nearest_distance": nearest},
         index=test_index,
     )
 
@@ -423,6 +507,11 @@ def cross_validate(
     repeats: int = 1,
     random_state: Optional[int] = None,
     distance: str = "delta",
+    classifier: str = "delta",
+    k_value: int = 1,
+    svm_kernel: str = "linear",
+    svm_cost: float = 1.0,
+    nsc_shrink_threshold: float = 0.0,
     culling_min: float = 0,
     culling_max: float = 100,
     z_scores_both_sets: bool = False,
@@ -461,6 +550,8 @@ def cross_validate(
     nn_kwargs = dict(
         distance=distance, z_scores_both_sets=z_scores_both_sets,
         culling_min=culling_min, culling_max=culling_max,
+        method=classifier, k_value=k_value, svm_kernel=svm_kernel,
+        svm_cost=svm_cost, nsc_shrink_threshold=nsc_shrink_threshold,
     )
 
     if method == "loo":
@@ -508,6 +599,7 @@ def cross_validate(
         predictions=predictions,
         params=dict(
             distance=distance,
+            classifier=classifier,
             folds=folds if method == "kfold" else None,
             repeats=repeats if method == "kfold" else None,
             random_state=random_state,
