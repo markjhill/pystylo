@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pystylo"
+version = "0.1.0.dev0"
+description = "A Python port of the R 'stylo' package for computational stylometry"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "GPL-3.0-or-later"
+authors = [{ name = "Mark Hill" }]
+keywords = [
+    "stylometry",
+    "stylistics",
+    "authorship attribution",
+    "Burrows Delta",
+    "text analysis",
+    "digital humanities",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Programming Language :: Python :: 3",
+    "Topic :: Text Processing :: Linguistic",
+]
+dependencies = [
+    "numpy>=1.23",
+    "pandas>=1.5",
+    "scipy>=1.9",
+    "scikit-learn>=1.1",
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.6"]
+dev = ["pytest>=7", "matplotlib>=3.6"]
+
+[project.urls]
+Homepage = "https://github.com/markjhill/pystylo"
+Issues = "https://github.com/markjhill/pystylo/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pystylo"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

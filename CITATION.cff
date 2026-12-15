@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+title: "pystylo: a Python port of the R package stylo"
+message: >-
+  If you use pystylo, please cite both this software and the original
+  stylo package by Eder, Rybicki and Kestemont.
+type: software
+authors:
+  - family-names: Hill
+    given-names: Mark
+license: GPL-3.0-or-later
+repository-code: "https://github.com/markjhill/pystylo"
+abstract: >-
+  pystylo is a Python port of the R package stylo for computational
+  stylometry. It re-implements stylo's frequency pipeline, distance
+  measures and classification methods with a matching interface, so that
+  stylometric workflows published for stylo can be reproduced in Python.
+references:
+  - type: article
+    title: "Stylometry with R: A Package for Computational Text Analysis"
+    authors:
+      - family-names: Eder
+        given-names: Maciej
+      - family-names: Rybicki
+        given-names: Jan
+      - family-names: Kestemont
+        given-names: Mike
+    journal: "The R Journal"
+    volume: 8
+    issue: 1
+    start: 107
+    end: 121
+    year: 2016
+    url: "https://journal.r-project.org/archive/2016/RJ-2016-007"
+  - type: software
+    title: "stylo: Stylometric Multivariate Analyses"
+    authors:
+      - family-names: Eder
+        given-names: Maciej
+      - family-names: Rybicki
+        given-names: Jan
+      - family-names: Kestemont
+        given-names: Mike
+      - family-names: Pielström
+        given-names: Steffen
+    license: GPL-3.0-or-later
+    url: "https://github.com/computationalstylistics/stylo"

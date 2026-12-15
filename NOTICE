@@ -1,0 +1,31 @@
+pystylo
+=======
+
+pystylo is a Python port of the R package "stylo".
+
+It is a DERIVATIVE WORK of "stylo", and is distributed under the GNU General
+Public License, version 3 or later (GPL-3.0-or-later), in keeping with the
+licence of the original package. See the LICENSE file for the full text.
+
+Original package
+----------------
+
+    stylo: Stylometric Multivariate Analyses
+    Authors: Maciej Eder, Jan Rybicki, Mike Kestemont, Steffen Pielstroem
+    Licence: GPL (>= 3)
+    https://github.com/computationalstylistics/stylo
+    https://cran.r-project.org/package=stylo
+
+Please cite the original authors' work when you use pystylo:
+
+    Eder, M., Rybicki, J., & Kestemont, M. (2016). Stylometry with R:
+    A Package for Computational Text Analysis. The R Journal, 8(1), 107-121.
+    https://journal.r-project.org/archive/2016/RJ-2016-007
+
+pystylo re-implements the methods and interface of stylo in Python. The
+algorithms, parameter names and default behaviours are modelled on the
+original R package so that results and published stylometric workflows carry
+over. Exact numerical agreement with stylo is verified by the parity test
+suite in tests/parity (see tests/parity/README.md).
+
+This project is not affiliated with or endorsed by the authors of stylo.
