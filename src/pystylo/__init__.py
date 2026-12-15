@@ -23,6 +23,8 @@ from .classification import (
     imposters,
     rolling_classify,
 )
+from .plotting import plot_dendrogram, plot_mds, plot_pca
+from .gui import build_gui, gui
 
 __version__ = "0.1.0.dev0"
 
@@ -48,4 +50,9 @@ __all__ = [
     "rolling_classify",
     "imposters",
     "ClassificationResult",
+    "plot_dendrogram",
+    "plot_pca",
+    "plot_mds",
+    "gui",
+    "build_gui",
 ]
