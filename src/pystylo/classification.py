@@ -69,6 +69,38 @@ class ClassificationResult:
         )
 
 
+@dataclass
+class CVResult:
+    """Cross-validation across an MFW band.
+
+    ``accuracy`` is a Series indexed by MFW (mean accuracy over folds);
+    ``per_fold`` is folds x MFW. For leave-one-out, ``predictions`` holds each
+    sample's predicted class at each MFW.
+    """
+
+    mfw_values: List[int]
+    accuracy: pd.Series
+    per_fold: pd.DataFrame
+    method: str
+    labels: List[str]
+    predictions: Optional[pd.DataFrame]
+    params: dict = field(default_factory=dict)
+
+    @property
+    def best_mfw(self) -> int:
+        return int(self.accuracy.idxmax())
+
+    @property
+    def best_accuracy(self) -> float:
+        return float(self.accuracy.max())
+
+    def __repr__(self) -> str:  # pragma: no cover - cosmetic
+        return (
+            f"CVResult(method={self.method!r}, mfw={self.mfw_values[0]}..{self.mfw_values[-1]}, "
+            f"best={self.best_mfw} MFW @ {self.best_accuracy:.3f})"
+        )
+
+
 def _nn_classify(
     tr: Corpus,
     te: Corpus,
@@ -325,3 +357,161 @@ def imposters(
 
     total = iterations * max(1, n_test)
     return pd.Series({c: tallies[c] / total for c in classes}, name="imposters_score")
+
+
+# --- cross-validation across an MFW band ------------------------------------
+
+def _subset(cp: Corpus, names) -> Corpus:
+    return Corpus({n: cp.texts[n] for n in names})
+
+
+def _mfw_curve(tr: Corpus, te: Corpus, features, mfw_values, nn_kwargs, train_classes):
+    """Accuracy of one train/test split at each MFW setting. Only test documents
+    whose class appears in the training set are counted (stylo's
+    ``perfect.guessing``)."""
+    accs, preds_by_mfw = {}, {}
+    for m in mfw_values:
+        preds, _, _, _, test_index, _ = _nn_classify(
+            tr, te, features, mfw_max=m, no_of_candidates=1, **nn_kwargs
+        )
+        exp = _labels(test_index)
+        judged = [p == e for p, e in zip(preds, exp) if e in train_classes]
+        accs[m] = float(np.mean(judged)) if judged else float("nan")
+        preds_by_mfw[m] = dict(zip(test_index, preds))
+    return accs, preds_by_mfw
+
+
+def _stratified_folds(names, classes, k, repeats, seed):
+    """Stratified k-fold splits (optionally repeated), seeded. Each class's
+    samples are shuffled and dealt round-robin into k folds."""
+    from collections import defaultdict
+
+    rng = np.random.default_rng(seed)
+    by_class = defaultdict(list)
+    for n, c in zip(names, classes):
+        by_class[c].append(n)
+
+    splits, labels = [], []
+    for rep in range(repeats):
+        buckets = [[] for _ in range(k)]
+        for members in by_class.values():
+            m = list(members)
+            rng.shuffle(m)
+            for i, nm in enumerate(m):
+                buckets[i % k].append(nm)
+        for f in range(k):
+            test = buckets[f]
+            if not test:
+                continue
+            tset = set(test)
+            train = [n for n in names if n not in tset]
+            if not train:
+                continue
+            splits.append((train, test))
+            labels.append(f"rep{rep + 1}.fold{f + 1}" if repeats > 1 else f"fold{f + 1}")
+    return splits, labels
+
+
+def cross_validate(
+    corpus: CorpusArg,
+    *,
+    mfw_min: int = 100,
+    mfw_max: int = 100,
+    mfw_incr: int = 100,
+    method: str = "loo",
+    folds: int = 5,
+    repeats: int = 1,
+    random_state: Optional[int] = None,
+    distance: str = "delta",
+    culling_min: float = 0,
+    culling_max: float = 100,
+    z_scores_both_sets: bool = False,
+    mfw_list_cutoff: int = 5000,
+    analyzed_features: str = "w",
+    ngram_size: int = 1,
+    lang: str = "English",
+    preserve_case: bool = False,
+) -> CVResult:
+    """Estimate attribution accuracy across an MFW band by cross-validation.
+
+    ``corpus`` is one labelled set (a :class:`Corpus`, a directory, or a
+    ``{name: text}`` mapping); class labels are the part of each name before the
+    first underscore. For every MFW setting from ``mfw_min`` to ``mfw_max``
+    stepping by ``mfw_incr``, each fold trains a 1-NN classifier and classifies
+    its held-out documents, with the feature list re-ranked and z-scored on that
+    fold's training set (as stylo does).
+
+    ``method="loo"`` (default) is leave-one-out; ``method="kfold"`` is stratified
+    k-fold (``folds``), optionally ``repeats``-times with a fresh shuffle each
+    time, seeded by ``random_state``.
+
+    Note: stylo's own ``cv.folds`` uses repeated random resampling of the pooled
+    corpus; pystylo offers the deterministic LOO (gold standard) and standard
+    stratified k-fold instead. The underlying per-fold classifier is the
+    parity-verified Delta classifier.
+    """
+    tok = dict(features=analyzed_features, ngram_size=ngram_size, lang=lang, preserve_case=preserve_case)
+    cp = _coerce(corpus, tok, "corpus")
+    names = cp.names
+    classes = _labels(names)
+    if len(names) < 3:
+        raise ValueError("cross-validation needs at least 3 samples")
+
+    mfw_values = list(range(mfw_min, mfw_max + 1, max(1, mfw_incr)))
+    nn_kwargs = dict(
+        distance=distance, z_scores_both_sets=z_scores_both_sets,
+        culling_min=culling_min, culling_max=culling_max,
+    )
+
+    if method == "loo":
+        splits = [([n for n in names if n != h], [h]) for h in names]
+        fold_labels = list(names)
+    elif method == "kfold":
+        if folds < 2:
+            raise ValueError("kfold needs folds >= 2")
+        splits, fold_labels = _stratified_folds(names, classes, folds, repeats, random_state)
+    else:
+        raise ValueError("method must be 'loo' or 'kfold'")
+
+    rows, pred_records = [], {}
+    for trn, ten in splits:
+        tr = _subset(cp, trn)
+        te = _subset(cp, ten)
+        features = rank_features(tr)[:mfw_list_cutoff]
+        accs, preds_by_mfw = _mfw_curve(tr, te, features, mfw_values, nn_kwargs, set(_labels(trn)))
+        rows.append(accs)
+        if method == "loo":
+            for m, d in preds_by_mfw.items():
+                for name, p in d.items():
+                    pred_records.setdefault(name, {})[m] = p
+
+    per_fold = pd.DataFrame(rows, index=fold_labels, columns=mfw_values)
+    per_fold.columns.name = "mfw"
+    accuracy = per_fold.mean(axis=0, skipna=True)
+    accuracy.name = "accuracy"
+    accuracy.index.name = "mfw"
+
+    predictions = None
+    if method == "loo":
+        predictions = pd.DataFrame(
+            {m: {name: pred_records[name].get(m) for name in names} for m in mfw_values}
+        ).loc[list(names), mfw_values]
+        predictions.index.name = "sample"
+        predictions.columns.name = "mfw"
+
+    return CVResult(
+        mfw_values=mfw_values,
+        accuracy=accuracy,
+        per_fold=per_fold,
+        method=method,
+        labels=classes,
+        predictions=predictions,
+        params=dict(
+            distance=distance,
+            folds=folds if method == "kfold" else None,
+            repeats=repeats if method == "kfold" else None,
+            random_state=random_state,
+            culling_min=culling_min, culling_max=culling_max,
+            z_scores_both_sets=z_scores_both_sets,
+        ),
+    )

@@ -19,11 +19,13 @@ from .frequencies import (
 from .analysis import StyloResult, stylo
 from .classification import (
     ClassificationResult,
+    CVResult,
     classify,
+    cross_validate,
     imposters,
     rolling_classify,
 )
-from .plotting import plot_dendrogram, plot_mds, plot_pca
+from .plotting import plot_cv_accuracy, plot_dendrogram, plot_mds, plot_pca
 from .consensus import BCTResult, bootstrap_consensus, plot_bct
 from .gui import build_gui, gui
 
@@ -48,12 +50,15 @@ __all__ = [
     "distances_from_matrices",
     "DISTANCES",
     "classify",
+    "cross_validate",
     "rolling_classify",
     "imposters",
     "ClassificationResult",
+    "CVResult",
     "plot_dendrogram",
     "plot_pca",
     "plot_mds",
+    "plot_cv_accuracy",
     "bootstrap_consensus",
     "plot_bct",
     "BCTResult",

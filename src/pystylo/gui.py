@@ -24,7 +24,7 @@ from .distances import DISTANCES
 
 # Analysis-type labels shown in the dropdown.
 _ANALYSES = ["Cluster analysis (dendrogram)", "Bootstrap consensus tree",
-             "PCA", "MDS", "Distance table"]
+             "PCA", "MDS", "Cross-validation (MFW curve)", "Distance table"]
 
 # Canonical, de-duplicated distance names for the dropdown.
 _MEASURES = ["delta", "argamon", "eder", "eder.simple", "wurzburg", "cosine",
@@ -127,6 +127,24 @@ def build_gui(corpus: Optional[Corpus] = None):
                           f"{result.mfw_values[0]}–{result.mfw_values[-1]}, "
                           f"{len(result.consensus_clades)} consensus clade(s)")
                     _bct.plot_bct(result)
+                    plt.show()
+                    return
+
+                if choice == "Cross-validation (MFW curve)":
+                    from . import classification as _cls
+                    from . import plotting as _plt
+
+                    cv = _cls.cross_validate(
+                        src,
+                        mfw_min=mfw_min.value, mfw_max=mfw_max.value, mfw_incr=mfw_incr.value,
+                        method="loo", distance=distance.value,
+                        culling_min=cull_min.value, culling_max=cull_max.value,
+                        analyzed_features=features.value, ngram_size=ngram.value,
+                        preserve_case=preserve_case.value,
+                    )
+                    print(f"Leave-one-out over MFW {cv.mfw_values[0]}–{cv.mfw_values[-1]}: "
+                          f"best {cv.best_mfw} MFW at {cv.best_accuracy * 100:.1f}%")
+                    _plt.plot_cv_accuracy(cv)
                     plt.show()
                     return
 

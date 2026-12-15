@@ -120,3 +120,27 @@ def _legend(ax, cmap):
     if len(cmap) > 1:
         handles = [mpatches.Patch(color=c, label=k) for k, c in cmap.items()]
         ax.legend(handles=handles, fontsize=8, title="class")
+
+
+def plot_cv_accuracy(cv_result, *, ax=None):
+    """Plot cross-validation accuracy against the MFW band.
+
+    Takes a :class:`pystylo.CVResult`. Marks the best-performing MFW setting.
+    """
+    import matplotlib.pyplot as plt
+
+    acc = cv_result.accuracy
+    if ax is None:
+        _, ax = plt.subplots(figsize=(7, 4))
+    ax.plot(list(acc.index), acc.values * 100.0, marker="o", color="C0")
+    best = cv_result.best_mfw
+    ax.axvline(best, ls="--", color="0.6", lw=1)
+    ax.set_xlabel("most frequent words (MFW)")
+    ax.set_ylabel("cross-validation accuracy (%)")
+    ax.set_ylim(-2, 102)
+    ax.set_title(
+        f"{cv_result.method.upper()} cross-validation "
+        f"(best {best} MFW, {cv_result.best_accuracy * 100:.1f}%)"
+    )
+    ax.figure.tight_layout()
+    return ax.figure
