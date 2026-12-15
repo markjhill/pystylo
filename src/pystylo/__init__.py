@@ -24,6 +24,7 @@ from .classification import (
     rolling_classify,
 )
 from .plotting import plot_dendrogram, plot_mds, plot_pca
+from .consensus import BCTResult, bootstrap_consensus, plot_bct
 from .gui import build_gui, gui
 
 __version__ = "0.1.0.dev0"
@@ -53,6 +54,9 @@ __all__ = [
     "plot_dendrogram",
     "plot_pca",
     "plot_mds",
+    "bootstrap_consensus",
+    "plot_bct",
+    "BCTResult",
     "gui",
     "build_gui",
 ]

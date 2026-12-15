@@ -23,7 +23,8 @@ from .corpus import Corpus
 from .distances import DISTANCES
 
 # Analysis-type labels shown in the dropdown.
-_ANALYSES = ["Cluster analysis (dendrogram)", "PCA", "MDS", "Distance table"]
+_ANALYSES = ["Cluster analysis (dendrogram)", "Bootstrap consensus tree",
+             "PCA", "MDS", "Distance table"]
 
 # Canonical, de-duplicated distance names for the dropdown.
 _MEASURES = ["delta", "argamon", "eder", "eder.simple", "wurzburg", "cosine",
@@ -75,6 +76,7 @@ def build_gui(corpus: Optional[Corpus] = None):
     ngram = widgets.BoundedIntText(value=1, min=1, max=10, description="n-gram:")
     mfw_min = widgets.BoundedIntText(value=100, min=1, max=100000, description="MFW min:")
     mfw_max = widgets.BoundedIntText(value=100, min=1, max=100000, description="MFW max:")
+    mfw_incr = widgets.BoundedIntText(value=100, min=1, max=100000, description="MFW incr:")
     cull_min = widgets.BoundedIntText(value=0, min=0, max=100, description="cull min %:")
     cull_max = widgets.BoundedIntText(value=100, min=0, max=100, description="cull max %:")
     distance = widgets.Dropdown(options=_MEASURES, value="delta", description="distance:")
@@ -105,6 +107,29 @@ def build_gui(corpus: Optional[Corpus] = None):
             plt = _require("matplotlib").pyplot
             try:
                 src = _gather_corpus()
+                choice = analysis.value
+
+                if choice == "Bootstrap consensus tree":
+                    from . import consensus as _bct
+
+                    src_kw = (
+                        {"corpus": src} if isinstance(src, Corpus)
+                        else {"corpus_dir": src} if isinstance(src, str)
+                        else {"texts": src}
+                    )
+                    result = _bct.bootstrap_consensus(
+                        mfw_min=mfw_min.value, mfw_max=mfw_max.value, mfw_incr=mfw_incr.value,
+                        distance=distance.value, culling_min=cull_min.value,
+                        culling_max=cull_max.value, analyzed_features=features.value,
+                        ngram_size=ngram.value, preserve_case=preserve_case.value, **src_kw,
+                    )
+                    print(f"{result.n_trees} trees over MFW "
+                          f"{result.mfw_values[0]}–{result.mfw_values[-1]}, "
+                          f"{len(result.consensus_clades)} consensus clade(s)")
+                    _bct.plot_bct(result)
+                    plt.show()
+                    return
+
                 kwargs = dict(
                     mfw_min=mfw_min.value, mfw_max=mfw_max.value,
                     culling_min=cull_min.value, culling_max=cull_max.value,
@@ -144,7 +169,7 @@ def build_gui(corpus: Optional[Corpus] = None):
         widgets.HTML("<h3>pystylo</h3>"),
         *corpus_row,
         widgets.HBox([features, ngram, preserve_case]),
-        widgets.HBox([mfw_min, mfw_max]),
+        widgets.HBox([mfw_min, mfw_max, mfw_incr]),
         widgets.HBox([cull_min, cull_max]),
         widgets.HBox([distance, analysis]),
         run,
