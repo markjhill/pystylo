@@ -16,13 +16,52 @@ from dataclasses import dataclass
 from typing import Dict, List, Mapping, Optional, Sequence
 
 # Runs of Unicode letters only (drops digits, punctuation and whitespace).
-# This matches stylo's default English word tokenisation closely enough for a
-# first cut: "don't" -> ["don", "t"], digits removed. See parity notes.
+# This is stylo's *plain* word rule (``txt.to.words``, used by
+# ``corpus.lang = "English"``): "don't" -> ["don", "t"], "co-operate" ->
+# ["co", "operate"], digits removed.
 _WORD_SPLIT_DEFAULT = re.compile(r"[^\W\d_]+", re.UNICODE)
 
-#: Known language keys. Only the default splitting rule is wired up so far;
-#: language-specific rules (contractions, etc.) are a parity TODO.
-SUPPORTED_LANGS = ("English", "English.all", "Latin", "French", "German", "Polish")
+# stylo's "English.all"/"English.contr" preprocessing (txt.to.words.ext):
+# protect clitic contractions (don't -> don^t) and normalise 2-5 hyphens to a
+# standalone em-dash marker before splitting.
+_CONTR = re.compile(r"([^\W\d_])'([tsdm]|ll|ve|em|im|re)\b", re.UNICODE)
+_DASHES = re.compile(r"-{2,5}")
+
+#: Known language keys. ``"English"`` (and any unrecognised key) uses the plain
+#: letters-only rule. stylo's own default (``corpus.lang = NULL``) resolves to
+#: ``"English.all"``, which keeps intra-word hyphens and clitic contractions;
+#: ``"English.contr"`` keeps contractions but splits hyphens.
+SUPPORTED_LANGS = ("English", "English.all", "English.contr", "Latin", "French", "German", "Polish")
+
+
+def _split_words(text: str, lang: str) -> List[str]:
+    """Split ``text`` (already lower-cased unless case is preserved) into word
+    tokens using stylo's rule for ``lang``.
+
+    * ``"English.all"``   — keep intra-word hyphens *and* clitic contractions
+      (stylo's ``txt.to.words.ext`` default; this is what ``corpus.lang = NULL``
+      resolves to in ``stylo()`` / ``classify()`` / ``oppose()``);
+    * ``"English.contr"`` — keep contractions, split hyphens;
+    * anything else (incl. ``"English"``) — letters only, splitting both.
+    """
+    key = lang.lower()
+    if key not in ("english.all", "english.contr"):
+        return _WORD_SPLIT_DEFAULT.findall(text)
+
+    text = _CONTR.sub(r"\1^\2", text)          # don't -> don^t
+    text = _DASHES.sub(" -- ", text)            # ---- -> standalone marker
+    keep = "^-" if key == "english.all" else "^"
+    tokens, cur = [], []
+    for ch in text:
+        if ch.isalpha() or ch in keep:
+            cur.append(ch)
+        elif cur:
+            tokens.append("".join(cur))
+            cur = []
+    if cur:
+        tokens.append("".join(cur))
+    # drop tokens that are only hyphens (stylo's gsub("^[-]+$", "", ...))
+    return [t for t in tokens if set(t) != {"-"}]
 
 
 def tokenize(
@@ -43,7 +82,7 @@ def tokenize(
         text = text.lower()
 
     if features == "w":
-        tokens: List[str] = _WORD_SPLIT_DEFAULT.findall(text)
+        tokens: List[str] = _split_words(text, lang)
     elif features == "c":
         # Character features: collapse runs of whitespace to a single space and
         # keep the rest verbatim. stylo has several character-handling options
