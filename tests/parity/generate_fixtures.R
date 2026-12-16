@@ -138,5 +138,28 @@ write.csv(
 )
 cat("zeta + delete.stop.words ok\n")
 
+# ---------------------------------------------------------------------------
+# English.all parity: a tiny corpus rich in hyphenated compounds and clitic
+# contractions, tokenised with stylo's DEFAULT (corpus.lang = "English.all",
+# which keeps "self-evident" whole and rewrites "don't" -> "don^t"). This locks
+# pystylo's default tokeniser against stylo at the unit level.
+# ---------------------------------------------------------------------------
+MFW_EA <- 12
+parsed_ea <- load.corpus.and.parse(
+  files = "all", corpus.dir = file.path(here, "corpus_ea"),
+  corpus.lang = "English.all", features = "w", ngram.size = 1,
+  preserve.case = FALSE
+)
+freq_list_ea <- make.frequency.list(parsed_ea, head = MFW_EA)
+freqs_ea <- make.table.of.frequencies(parsed_ea, features = freq_list_ea, relative = TRUE)
+write.csv(freqs_ea, file.path(out_dir, sprintf("ea_freq_table_mfw%d.csv", MFW_EA)))
+for (m in c("dist.delta", "dist.wurzburg")) {
+  d <- as.matrix(getFromNamespace(m, "stylo")(freqs_ea))
+  write.csv(d, file.path(out_dir, sprintf("ea_%s_mfw%d.csv", sub("dist\\.", "", m), MFW_EA)))
+}
+writeLines(as.character(MFW_EA), file.path(out_dir, "MFW_EA.txt"))
+cat("English.all fixtures ok (top features:",
+    paste(head(freq_list_ea, 8), collapse = ", "), ")\n")
+
 writeLines(as.character(MFW), file.path(out_dir, "MFW.txt"))
 cat("Fixtures written to", out_dir, "\n")
