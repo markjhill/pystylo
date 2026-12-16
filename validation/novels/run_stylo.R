@@ -14,7 +14,7 @@ for (nm in names(novels)) {
 }
 
 parsed <- load.corpus.and.parse(
-  files = "all", corpus.dir = corpus_dir, corpus.lang = "English",
+  files = "all", corpus.dir = corpus_dir, corpus.lang = "English.all",
   features = "w", ngram.size = 1, preserve.case = FALSE
 )
 freq_list <- make.frequency.list(parsed, head = 100)

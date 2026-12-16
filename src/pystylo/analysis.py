@@ -47,7 +47,7 @@ def stylo(
     distance: Optional[str] = "delta",
     analyzed_features: str = "w",
     ngram_size: int = 1,
-    lang: str = "English",
+    lang: str = "English.all",
     preserve_case: bool = False,
     relative: bool = True,
 ) -> StyloResult:

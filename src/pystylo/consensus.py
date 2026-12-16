@@ -127,7 +127,7 @@ def bootstrap_consensus(
     culling_max: float = 100,
     analyzed_features: str = "w",
     ngram_size: int = 1,
-    lang: str = "English",
+    lang: str = "English.all",
     preserve_case: bool = False,
 ) -> BCTResult:
     """Compute a Bootstrap Consensus Tree across an MFW band.

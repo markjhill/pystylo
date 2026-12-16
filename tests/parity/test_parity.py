@@ -44,7 +44,11 @@ def _mfw() -> int:
 
 
 def _py_result():
-    return pystylo.stylo(corpus_dir=CORPUS, mfw_min=1, mfw_max=_mfw(), distance=None)
+    # Fixtures were generated with stylo's corpus.lang="English" (plain word
+    # rule), so pin the tokeniser here rather than use pystylo's English.all
+    # default.
+    return pystylo.stylo(corpus_dir=CORPUS, mfw_min=1, mfw_max=_mfw(), distance=None,
+                         lang="English")
 
 
 def test_frequency_table_matches():
@@ -86,7 +90,7 @@ def test_distance_matches(rname, pyname):
 
 def _train_test_split():
     """Train on each author's text1, test on text2 — mirrors the R fixture."""
-    full = pystylo.load_corpus(CORPUS)
+    full = pystylo.load_corpus(CORPUS, lang="English")  # match English fixtures
     train = pystylo.Corpus({k: v for k, v in full.texts.items() if k.endswith("_text1")})
     test = pystylo.Corpus({k: v for k, v in full.texts.items() if k.endswith("_text2")})
     return train, test

@@ -2,7 +2,7 @@ sample,method,predicted
 disputed_49,delta,Madison
 disputed_50,delta,Madison
 disputed_51,delta,Madison
-disputed_52,delta,Madison
+disputed_52,delta,Hamilton
 disputed_53,delta,Hamilton
 disputed_54,delta,Madison
 disputed_55,delta,Madison
@@ -11,7 +11,7 @@ disputed_57,delta,Madison
 disputed_58,delta,Madison
 disputed_62,delta,Madison
 disputed_63,delta,Madison
-disputed_49,svm,Madison
+disputed_49,svm,Hamilton
 disputed_50,svm,Madison
 disputed_51,svm,Madison
 disputed_52,svm,Madison

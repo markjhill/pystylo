@@ -67,7 +67,7 @@ def _split_words(text: str, lang: str) -> List[str]:
 def tokenize(
     text: str,
     *,
-    lang: str = "English",
+    lang: str = "English.all",
     preserve_case: bool = False,
     features: str = "w",
     ngram_size: int = 1,

@@ -240,7 +240,7 @@ def classify(
     no_of_candidates: int = 3,
     analyzed_features: str = "w",
     ngram_size: int = 1,
-    lang: str = "English",
+    lang: str = "English.all",
     preserve_case: bool = False,
 ) -> ClassificationResult:
     """Classify each test document against the training set.
@@ -319,7 +319,7 @@ def rolling_classify(
     mfw_list_cutoff: int = 5000,
     analyzed_features: str = "w",
     ngram_size: int = 1,
-    lang: str = "English",
+    lang: str = "English.all",
     preserve_case: bool = False,
 ) -> pd.DataFrame:
     """Slide a window over a single test text and classify each window against
@@ -381,7 +381,7 @@ def imposters(
     random_state: Optional[int] = None,
     analyzed_features: str = "w",
     ngram_size: int = 1,
-    lang: str = "English",
+    lang: str = "English.all",
     preserve_case: bool = False,
 ) -> pd.Series:
     """General Imposters (GI) verification, after Koppel & Winter / stylo's
@@ -518,7 +518,7 @@ def cross_validate(
     mfw_list_cutoff: int = 5000,
     analyzed_features: str = "w",
     ngram_size: int = 1,
-    lang: str = "English",
+    lang: str = "English.all",
     preserve_case: bool = False,
 ) -> CVResult:
     """Estimate attribution accuracy across an MFW band by cross-validation.
