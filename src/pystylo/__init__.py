@@ -27,6 +27,14 @@ from .classification import (
 )
 from .plotting import plot_cv_accuracy, plot_dendrogram, plot_mds, plot_pca
 from .consensus import BCTResult, bootstrap_consensus, plot_bct
+from .stopwords import PRONOUNS, delete_stop_words, stylo_pronouns
+from .contrastive import (
+    OpposeResult,
+    oppose,
+    zeta_chisquare,
+    zeta_craig,
+    zeta_eder,
+)
 from .gui import build_gui, gui
 
 __version__ = "0.1.0.dev0"
@@ -63,6 +71,14 @@ __all__ = [
     "bootstrap_consensus",
     "plot_bct",
     "BCTResult",
+    "PRONOUNS",
+    "stylo_pronouns",
+    "delete_stop_words",
+    "oppose",
+    "OpposeResult",
+    "zeta_craig",
+    "zeta_eder",
+    "zeta_chisquare",
     "gui",
     "build_gui",
 ]

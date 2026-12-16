@@ -104,5 +104,39 @@ write.csv(pred, file.path(out_dir, "classify_delta_predicted.csv"), row.names = 
 unlink(cls_root, recursive = TRUE)
 cat("classify (delta)      ok\n")
 
+# ---------------------------------------------------------------------------
+# Contrastive analysis: the Zeta family on a fixed comparison table, and
+# delete.stop.words on the parity corpus.
+# ---------------------------------------------------------------------------
+zeta_words <- c("alpha", "beta", "gamma", "delta", "eps", "zeta_w", "eta", "theta")
+zeta_primary   <- c(90, 10, 55, 30,  5, 70,  0, 44)
+zeta_secondary <- c(20, 65, 50, 35, 40, 68, 12,  0)
+zeta_comp <- cbind(comparison.primary = zeta_primary, comparison.secondary = zeta_secondary)
+rownames(zeta_comp) <- zeta_words
+write.csv(zeta_comp, file.path(out_dir, "zeta_comparison_input.csv"))
+
+dump_zeta_pair <- function(res, stem) {
+  write.csv(data.frame(feature = names(res$words_preferred),
+                       score = as.numeric(res$words_preferred)),
+            file.path(out_dir, paste0(stem, "_preferred.csv")), row.names = FALSE)
+  write.csv(data.frame(feature = names(res$words_avoided),
+                       score = as.numeric(res$words_avoided)),
+            file.path(out_dir, paste0(stem, "_avoided.csv")), row.names = FALSE)
+}
+dump_zeta_pair(zeta.craig(zeta_comp, 0.1), "zeta_craig")
+dump_zeta_pair(zeta.eder(zeta_comp, 0.1), "zeta_eder")
+suppressWarnings(dump_zeta_pair(zeta.chisquare(zeta_comp), "zeta_chisquare"))
+
+pron <- stylo.pronouns(corpus.lang = "English")
+after_del <- delete.stop.words(parsed, stop.words = pron)
+write.csv(
+  data.frame(doc = names(parsed),
+             n_before = sapply(parsed, length),
+             n_after = sapply(after_del, length),
+             row.names = NULL),
+  file.path(out_dir, "delete_stopwords_counts.csv"), row.names = FALSE
+)
+cat("zeta + delete.stop.words ok\n")
+
 writeLines(as.character(MFW), file.path(out_dir, "MFW.txt"))
 cat("Fixtures written to", out_dir, "\n")
