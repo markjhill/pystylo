@@ -34,15 +34,30 @@ papers. Word unigrams, 300 MFW, no culling; three classifiers — Delta, SVM, NS
 classifiers) — the established result — and agree on the final attribution for
 **12/12** papers.
 
-Per individual classifier, pystylo matches R stylo on **33/36** predictions (91.7%):
+Per individual classifier, pystylo matches R stylo on **33/36** predictions (91.7%).
+The causes differ by classifier and are worth stating plainly:
 
-| classifier | pystylo vs stylo agreement | note |
-|---|:--:|---|
-| Delta | 11/12 | differs only on No. 52, a borderline 1-NN near-tie |
-| SVM | 11/12 | differs on No. 49; pystylo uses scikit-learn `SVC`, stylo `e1071` |
-| NSC | 11/12 | differs on No. 62; pystylo uses scikit-learn, stylo `pamr` |
+| classifier | agreement | difference | status |
+|---|:--:|---|---|
+| Delta | 11/12 (No. 52) | classify distance tables differ by up to ~0.03 | **correctable — pystylo discrepancy** |
+| SVM | 11/12 (No. 49) | different library (libsvm vs scikit-learn) | expected; not bit-identical |
+| NSC | 11/12 (No. 62) | different library (pamr vs scikit-learn) | expected; not bit-identical |
 
-The non-Delta classifiers wrap scikit-learn, so exact per-paper agreement with stylo's
-`e1071`/`pamr` is not expected on borderline papers — but the **conclusion is identical**:
-every disputed paper is Madison's. See `stylo_predictions.csv` and
-`pystylo_predictions.csv` for the full per-paper tables.
+**Delta (No. 52) — a real, correctable discrepancy, not a coincidence.** The
+full-corpus `stylo()` pipeline matches R stylo to ~1×10⁻¹⁵ (see `../novels/`), so the
+Delta *maths* is correct. But in the *supervised* pipeline the two tools' classify
+distance tables differ by up to ~0.03. The cause is the z-scoring reference scope:
+stylo's `classify` default `z.scores.of.all.samples = FALSE` standardises features using
+the **training set's** means/SDs, whereas pystylo standardises over the **combined**
+train+test table. On No. 52 the Hamilton/Madison margin is tiny (~0.004 in stylo), so the
+small shift flips it; the other 11 papers have wider margins and are unaffected. This is
+tracked as a fix to align pystylo's classify z-scoring scope with stylo.
+
+**SVM (No. 49) / NSC (No. 62) — expected.** pystylo delegates these to scikit-learn
+(`SVC`, `NearestCentroid`); stylo uses R's `e1071` (libsvm) and `pamr`. Different
+solvers, scaling conventions, shrinkage and tie-breaking mean exact per-paper agreement
+is not expected and cannot be made identical without reimplementing those libraries.
+pystylo targets behavioural equivalence here, not bit-identity.
+
+The headline is unaffected: both tools attribute all 12 disputed papers to Madison. See
+`stylo_predictions.csv` and `pystylo_predictions.csv` for the full per-paper tables.
