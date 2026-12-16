@@ -18,16 +18,22 @@ file names without extension; files are read in sorted order. `**tok` are the
 
 Build a `Corpus` from a `{name: raw_text}` mapping. Mirrors `parse.corpus`.
 
-## `tokenize(text, *, lang="English", preserve_case=False, features="w", ngram_size=1)`
+## `tokenize(text, *, lang="English.all", preserve_case=False, features="w", ngram_size=1)`
 
 Turn a raw string into a list of feature tokens. `features` is `"w"` (words) or `"c"`
 (characters); `ngram_size` groups consecutive tokens; `preserve_case=False` folds to
-lower case (stylo's default). The tokeniser approximates stylo's default English
-splitting and is pinned by the parity suite.
+lower case (stylo's default).
+
+The default `lang="English.all"` matches stylo, whose `corpus.lang = NULL` default
+resolves to `English.all`: intra-word hyphens (`fellow-citizens`, `vice-president`) and
+clitic contractions (`don't` → `don^t`) are kept as single tokens. The other modes
+mirror stylo's: `"English.contr"` keeps contractions but splits hyphens, and `"English"`
+(the plain `txt.to.words` rule) splits both. Getting this wrong shifts the MFW boundary —
+see `validation/federalist`, where it flipped a borderline paper.
 
 !!! note "R stylo reference"
-    `?txt.to.words` (words), `?txt.to.words.ext` (language-specific rules — only
-    approximated here), `?txt.to.features`.
+    `?txt.to.words` (plain rule, used by `"English"`), `?txt.to.words.ext`
+    (`English.all` / `English.contr`), `?txt.to.features`.
 
 ## `make_ngrams(tokens, n, *, features="w")`
 

@@ -14,7 +14,7 @@ pystylo.stylo(
     *, corpus=None, corpus_dir=None, texts=None,
     mfw_min=100, mfw_max=100, culling_min=0, culling_max=100,
     distance="delta", analyzed_features="w", ngram_size=1,
-    lang="English", preserve_case=False, relative=True,
+    lang="English.all", preserve_case=False, relative=True,
 ) -> StyloResult
 ```
 
@@ -31,7 +31,7 @@ pystylo.bootstrap_consensus(
     mfw_min=100, mfw_max=300, mfw_incr=100,
     distance="delta", linkage_method="ward", consensus_strength=0.5,
     culling_min=0, culling_max=100,
-    analyzed_features="w", ngram_size=1, lang="English", preserve_case=False,
+    analyzed_features="w", ngram_size=1, lang="English.all", preserve_case=False,
 ) -> BCTResult
 ```
 

@@ -57,7 +57,7 @@ with `?topic` or in the
 | `stylo.pronouns` | `stylo_pronouns` / `PRONOUNS` | ✅ | 8 languages ported |
 | `txt.to.features` | `tokenize` / `make_ngrams` | ✅ | |
 | `txt.to.words` | `tokenize` | ✅ | |
-| `txt.to.words.ext` | `tokenize` | 🟡 | simplified language rules |
+| `txt.to.words.ext` | `tokenize` | ✅ | `English.all` (default) / `English.contr` / `English` |
 | `zeta.chisquare` | `zeta_chisquare` / `oppose("chisquare")` | ✅ | |
 | `zeta.craig` | `zeta_craig` / `oppose("craig")` | ✅ | |
 | `zeta.eder` | `zeta_eder` / `oppose("eder")` | ✅ | |

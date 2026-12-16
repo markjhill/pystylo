@@ -18,7 +18,7 @@ pystylo.classify(
     k_value=1, svm_kernel="linear", svm_cost=1.0, nsc_shrink_threshold=0.0,
     culling_min=0, culling_max=100, z_scores_both_sets=False,
     mfw_list_cutoff=5000, no_of_candidates=3,
-    analyzed_features="w", ngram_size=1, lang="English", preserve_case=False,
+    analyzed_features="w", ngram_size=1, lang="English.all", preserve_case=False,
 ) -> ClassificationResult
 ```
 
