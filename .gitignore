@@ -12,6 +12,15 @@ env/
 # Docs (MkDocs build output)
 site/
 
+# Validation: raw source downloads (corpora are bundled pre-split)
+validation/**/_raw/
+
+# Validation: R stylo run artifacts dumped into the working dir
+validation/**/classify_config.txt
+validation/**/final_results.txt
+validation/**/freq_table_*_set.txt
+validation/**/wordlist.txt
+
 # Testing / tooling
 .pytest_cache/
 .coverage
