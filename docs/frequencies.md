@@ -29,8 +29,12 @@ alphabetically — stylo's `make.frequency.list` order.
 
 ## `select_mfw(freq_table, mfw_min=100, mfw_max=100)`
 
-Keep the MFW band from rank `mfw_min` to `mfw_max` (1-based, inclusive), using the
-table's column order.
+Keep the `mfw_max` most frequent features (ranks 1..`mfw_max`), matching R stylo's
+meaning of MFW. In stylo the `mfw.min`/`mfw.max` pair defines a *sweep* of top-N
+feature-set sizes, so `mfw.min == mfw.max == N` selects the `N` most frequent
+features — never a rank window. pystylo returns a single table, so selection takes
+the top `mfw_max`; `mfw_min` is retained for sweep compatibility and imposes no lower
+rank cut. This is consistent with `classify` and `bootstrap_consensus`.
 
 ## `cull(freq_table, culling_min=0, culling_max=100)`
 

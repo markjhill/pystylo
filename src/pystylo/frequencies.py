@@ -62,12 +62,22 @@ def frequency_table(corpus: CorpusLike, *, relative: bool = True) -> pd.DataFram
 
 
 def select_mfw(freq_table: pd.DataFrame, mfw_min: int = 100, mfw_max: int = 100) -> pd.DataFrame:
-    """Keep the MFW band from rank ``mfw_min`` to ``mfw_max`` (1-based,
-    inclusive), using the column order of ``freq_table``."""
+    """Keep the ``mfw_max`` most frequent features (ranks 1..mfw_max), matching
+    R ``stylo``'s meaning of MFW.
+
+    In R ``stylo`` the ``mfw.min``/``mfw.max`` pair defines a *sweep* of top-N
+    feature-set sizes (N stepping from ``mfw.min`` to ``mfw.max`` by
+    ``mfw.incr``), and a single setting ``mfw.min == mfw.max == N`` selects the
+    ``N`` most frequent features. It is never a rank window: ``mfw.min`` is the
+    start of the sweep, not a lower rank cut. pystylo returns one table, so
+    selection takes the top ``mfw_max`` features; ``mfw_min`` is retained for
+    API/sweep compatibility and imposes no lower bound on a single table. This
+    matches :func:`~pystylo.classification.classify` and
+    :func:`~pystylo.consensus.bootstrap_consensus`, which also take the top N.
+    """
     if mfw_min < 1:
         raise ValueError("mfw_min is 1-based and must be >= 1")
-    cols = freq_table.columns[mfw_min - 1 : mfw_max]
-    return freq_table.loc[:, cols]
+    return freq_table.iloc[:, :mfw_max]
 
 
 def cull(freq_table: pd.DataFrame, culling_min: float = 0, culling_max: float = 100) -> pd.DataFrame:
