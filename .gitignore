@@ -38,3 +38,6 @@ Thumbs.db
 .Rhistory
 .RData
 .Rproj.user/
+
+# stray R default plot device
+validation/**/Rplots.pdf
