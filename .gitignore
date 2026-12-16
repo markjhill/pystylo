@@ -9,6 +9,9 @@ dist/
 venv/
 env/
 
+# Docs (MkDocs build output)
+site/
+
 # Testing / tooling
 .pytest_cache/
 .coverage

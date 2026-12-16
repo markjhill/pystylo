@@ -35,6 +35,7 @@ dependencies = [
 [project.optional-dependencies]
 plot = ["matplotlib>=3.6"]
 gui = ["ipywidgets>=8", "matplotlib>=3.6"]
+docs = ["mkdocs>=1.5", "mkdocs-material>=9.5"]
 dev = ["pytest>=7", "matplotlib>=3.6", "ipywidgets>=8"]
 
 [project.urls]

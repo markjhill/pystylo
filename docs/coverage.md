@@ -1,0 +1,72 @@
+# Coverage vs R stylo
+
+How pystylo maps onto R **stylo 0.7.71**'s 53 documented help topics. Open any R topic
+with `?topic` or in the
+[CRAN reference manual](https://cran.r-project.org/web/packages/stylo/stylo.pdf).
+
+**Legend:** ✅ ported &nbsp; 🟡 partial / behaves differently &nbsp; ⬜ not yet ported
+
+| R stylo (`?topic`) | pystylo | Status | Notes |
+|---|---|:--:|---|
+| `assign.plot.colors` | (internal) | 🟡 | colouring by class is automatic in the plots |
+| `change.encoding` | — | ⬜ | use Python's `codecs`/`str.encode` |
+| `check.encoding` | — | ⬜ | |
+| `classify` | `classify` | ✅ | all five methods |
+| `crossv` | `cross_validate` | 🟡 | LOO / stratified k-fold; stylo's scheme differs |
+| `define.plot.area` | (internal) | 🟡 | handled by matplotlib |
+| `delete.markup` | — | ⬜ | strip HTML/XML before loading |
+| `delete.stop.words` | `delete_stop_words` | ✅ | |
+| `dist.cosine` | `distance_matrix("cosine")` | ✅ | |
+| `dist.delta` (`dist.argamon`, `dist.eder`) | `distance_matrix("delta"/"argamon"/"eder")` | ✅ | |
+| `dist.entropy` | — | ⬜ | Entropy Distance |
+| `dist.minmax` | `distance_matrix("minmax")` | ✅ | |
+| `dist.simple` | `distance_matrix("eder.simple")` | ✅ | Eder's Simple Delta |
+| `dist.wurzburg` | `distance_matrix("wurzburg")` | ✅ | Cosine Delta |
+| `galbraith` | — | ⬜ | bundled example dataset |
+| `gui.classify` | `gui` | 🟡 | one combined panel |
+| `gui.oppose` | — | ⬜ | call `oppose` directly |
+| `gui.stylo` | `gui` / `build_gui` | 🟡 | one combined panel |
+| `imposters` | `imposters` | ✅ | |
+| `imposters.optimize` | — | ⬜ | parameter tuning |
+| `lee` | — | ⬜ | bundled example dataset |
+| `load.corpus` | `load_corpus` | ✅ | |
+| `load.corpus.and.parse` | `load_corpus` | ✅ | load + tokenise in one step |
+| `make.frequency.list` | `rank_features` | ✅ | |
+| `make.ngrams` | `make_ngrams` | ✅ | |
+| `make.samples` | `sample_corpus` | ✅ | |
+| `make.table.of.frequencies` | `frequency_table` / `table_for_features` | ✅ | |
+| `novels` | — | ⬜ | bundled example dataset |
+| `oppose` | `oppose` | ✅ | word-selection stage |
+| `parse.corpus` | `corpus_from_texts` / `load_corpus` | ✅ | |
+| `parse.pos.tags` | — | ⬜ | POS-tag extraction |
+| `perform.culling` | `cull` | ✅ | |
+| `perform.delta` | `classify(method="delta")` | ✅ | |
+| `perform.impostors` | `imposters` | 🟡 | obsolete in stylo; use `imposters` |
+| `perform.knn` | `classify(method="knn")` | ✅ | scikit-learn `KNeighborsClassifier` |
+| `perform.naivebayes` | `classify(method="naivebayes")` | ✅ | scikit-learn `GaussianNB` |
+| `perform.nsc` | `classify(method="nsc")` | ✅ | scikit-learn `NearestCentroid` |
+| `perform.svm` | `classify(method="svm")` | ✅ | scikit-learn `SVC` |
+| `performance.measures` | `ClassificationResult` | 🟡 | accuracy + confusion; no standalone P/R/F1 |
+| `plot.sample.size` | — | ⬜ | |
+| `rolling.classify` | `rolling_classify` | ✅ | |
+| `rolling.delta` | `rolling_classify(method="delta")` | 🟡 | no dedicated function |
+| `samplesize.penalize` | — | ⬜ | minimal-sample-size search |
+| `stylo` | `stylo` | ✅ | data pipeline + plots |
+| `stylo.default.settings` | (keyword args) | 🟡 | no settings object; pass arguments |
+| `stylo.network` | `bootstrap_consensus` | 🟡 | BCT yes; network / Gephi export no |
+| `stylo.pronouns` | `stylo_pronouns` / `PRONOUNS` | ✅ | 8 languages ported |
+| `txt.to.features` | `tokenize` / `make_ngrams` | ✅ | |
+| `txt.to.words` | `tokenize` | ✅ | |
+| `txt.to.words.ext` | `tokenize` | 🟡 | simplified language rules |
+| `zeta.chisquare` | `zeta_chisquare` / `oppose("chisquare")` | ✅ | |
+| `zeta.craig` | `zeta_craig` / `oppose("craig")` | ✅ | |
+| `zeta.eder` | `zeta_eder` / `oppose("eder")` | ✅ | |
+
+## Not yet ported
+
+The main functional gaps are: **`dist.entropy`**, **`stylo.network`** (consensus
+networks / Gephi export), **`parse.pos.tags`**, **`imposters.optimize`**,
+**`plot.sample.size`** / **`samplesize.penalize`**, **`delete.markup`**, the encoding
+helpers, and the bundled example datasets (`galbraith`, `lee`, `novels`). The non-Delta
+classifiers and the Imposters method wrap scikit-learn, so they reproduce stylo's
+behaviour but not its exact numbers (R uses `class`, `e1071` and `pamr`).

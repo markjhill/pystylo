@@ -1,0 +1,45 @@
+site_name: pystylo
+site_description: A Python port of the R package stylo for computational stylometry
+repo_url: https://github.com/markjhill/pystylo
+repo_name: markjhill/pystylo
+docs_dir: docs
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.tracking
+    - content.code.copy
+    - toc.follow
+  palette:
+    - scheme: default
+      primary: indigo
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - Coverage vs R stylo: coverage.md
+  - Reference:
+      - Corpus & tokenisation: corpus.md
+      - Frequencies: frequencies.md
+      - Distances: distances.md
+      - Analyses & plots: analysis.md
+      - Classification: classification.md
+      - Contrastive analysis (Zeta): contrastive.md
+      - GUI: gui.md
