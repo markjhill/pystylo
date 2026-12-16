@@ -4,6 +4,8 @@ A Python port of the R package [**stylo**](https://github.com/computationalstyli
 for computational stylometry.
 
 > 🚧 Early work in progress. This README is a placeholder and will be expanded.
+> The goal is to create a working port of Stylo for me teaching purposes.
+> This port has been largely done by an LLM.
 
 ## Credit and licence
 
