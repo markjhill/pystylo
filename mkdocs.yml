@@ -34,6 +34,11 @@ markdown_extensions:
 
 nav:
   - Home: index.md
+  - Tutorial:
+      - Overview: tutorial/index.md
+      - 1. From words to numbers: tutorial/01-from-words-to-numbers.md
+      - 2. Measuring and seeing style: tutorial/02-measuring-style.md
+      - 3. Classifying by any category: tutorial/03-classifying-categories.md
   - Coverage vs R stylo: coverage.md
   - Case studies: case-studies.md
   - Reference:
