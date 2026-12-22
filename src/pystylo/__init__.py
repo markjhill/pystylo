@@ -37,7 +37,14 @@ from .classification import (
     rolling_classify,
 )
 from .plotting import plot_cv_accuracy, plot_dendrogram, plot_mds, plot_pca
-from .consensus import BCTResult, bootstrap_consensus, plot_bct
+from .consensus import (
+    BCTResult,
+    bootstrap_consensus,
+    network_edges,
+    network_nodes,
+    plot_bct,
+    write_gexf,
+)
 from .stopwords import PRONOUNS, delete_stop_words, stylo_pronouns
 from .contrastive import (
     OpposeResult,
@@ -88,6 +95,9 @@ __all__ = [
     "bootstrap_consensus",
     "plot_bct",
     "BCTResult",
+    "network_nodes",
+    "network_edges",
+    "write_gexf",
     "PRONOUNS",
     "stylo_pronouns",
     "delete_stop_words",

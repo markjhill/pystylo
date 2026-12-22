@@ -5,7 +5,7 @@ The top-level `stylo()` pipeline, bootstrap consensus trees, and the exploratory
 
 !!! note "R stylo reference"
     `?stylo` (the `analysis.type` options CA / MDS / PCA / BCT, `consensus.strength`,
-    `linkage`), `?stylo.network` (consensus networks — not ported).
+    `linkage`), `?stylo.network` (consensus networks — see `network_edges` / `write_gexf`).
 
 ## `stylo(...)`
 
@@ -39,7 +39,24 @@ Compute a Bootstrap Consensus Tree: a dendrogram is built at each MFW setting
 (`mfw_min`→`mfw_max` by `mfw_incr`, at least three), and the majority-rule consensus of
 their clades is kept (support ≥ `consensus_strength`). Mirrors stylo's
 `analysis.type = "BCT"`. The result carries `labels`, per-clade `support`, the kept
-`consensus_clades` and `n_trees`.
+`consensus_clades`, `n_trees` and the nearest-neighbour `edges` tally used for the
+network export below.
+
+### Consensus network (`network_edges` / `network_nodes` / `write_gexf`)
+
+```python
+bct = pystylo.bootstrap_consensus(corpus_dir="corpus/", mfw_min=100, mfw_max=1000, mfw_incr=100)
+pystylo.network_edges(bct)          # Source, Target, Weight (DataFrame)
+pystylo.network_nodes(bct)          # Id, Label, Group
+pystylo.write_gexf(bct, "net.gexf") # Gephi file
+```
+
+Export the consensus as a weighted network, mirroring stylo's `stylo.network` /
+`network.tables`. Each edge weight is the number of MFW settings in which the two
+samples were nearest neighbours; `Group` is the class label. `write_gexf` writes a
+GEXF file for Gephi, and the edge/node tables are plain DataFrames (use `.to_csv()`
+for Gephi's CSV import). This is a faithful reimplementation — the weights come from
+pystylo's consensus, not stylo's networkD3 driver.
 
 !!! note "R stylo reference"
     `?stylo` — `analysis.type = "BCT"`, `consensus.strength`, `mfw.incr`, `linkage`.

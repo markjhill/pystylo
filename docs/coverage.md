@@ -53,7 +53,7 @@ with `?topic` or in the
 | `samplesize.penalize` | — | ⬜ | minimal-sample-size search |
 | `stylo` | `stylo` | ✅ | data pipeline + plots |
 | `stylo.default.settings` | (keyword args) | 🟡 | no settings object; pass arguments |
-| `stylo.network` | `bootstrap_consensus` | 🟡 | BCT yes; network / Gephi export no |
+| `stylo.network` | `bootstrap_consensus` + `network_edges` / `write_gexf` | ✅ | consensus network, GEXF/CSV export |
 | `stylo.pronouns` | `stylo_pronouns` / `PRONOUNS` | ✅ | 8 languages ported |
 | `txt.to.features` | `tokenize` / `make_ngrams` | ✅ | |
 | `txt.to.words` | `tokenize` | ✅ | |
@@ -64,8 +64,7 @@ with `?topic` or in the
 
 ## Not yet ported
 
-The main functional gaps are: **`stylo.network`** (consensus
-networks / Gephi export), **`parse.pos.tags`**, **`imposters.optimize`**,
+The main functional gaps are: **`parse.pos.tags`**, **`imposters.optimize`**,
 **`plot.sample.size`** / **`samplesize.penalize`**, and the bundled example
 datasets (`galbraith`, `lee`, `novels`). The non-Delta
 classifiers and the Imposters method wrap scikit-learn, so they reproduce stylo's

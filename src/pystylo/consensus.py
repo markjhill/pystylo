@@ -39,6 +39,7 @@ class BCTResult:
     support: Dict[frozenset, float]   # nontrivial clade -> fraction of trees
     consensus_clades: List[frozenset]  # kept, mutually compatible, support desc
     n_trees: int
+    edges: Dict[frozenset, int] = field(default_factory=dict)  # {a,b} -> #trees linked
     params: dict = field(default_factory=dict)
 
     def __repr__(self) -> str:  # pragma: no cover - cosmetic
@@ -83,6 +84,19 @@ def _tree_clades(distance_df: pd.DataFrame, method: str) -> Set[frozenset]:
 
     rec(root)
     return clades
+
+
+def _nn_edges(distance_df: pd.DataFrame) -> Set[frozenset]:
+    """Each sample's single nearest neighbour as an undirected edge set."""
+    labels = list(distance_df.index)
+    D = distance_df.values.astype(float).copy()
+    np.fill_diagonal(D, np.inf)
+    edges: Set[frozenset] = set()
+    for i in range(len(labels)):
+        j = int(np.argmin(D[i]))
+        if labels[i] != labels[j]:
+            edges.add(frozenset((labels[i], labels[j])))
+    return edges
 
 
 def _compatible(a: frozenset, b: frozenset) -> bool:
@@ -152,10 +166,13 @@ def bootstrap_consensus(
         raise ValueError("a consensus tree needs at least 3 samples")
 
     clade_sets = []
+    edge_counts: Dict[frozenset, int] = defaultdict(int)
     for n in mfw_values:
         table = culled.iloc[:, : min(n, culled.shape[1])]
         dist = distance_matrix(table, distance)
         clade_sets.append(_tree_clades(dist, linkage_method))
+        for pair in _nn_edges(dist):
+            edge_counts[pair] += 1
 
     support, kept = majority_consensus(clade_sets, consensus_strength)
     return BCTResult(
@@ -164,6 +181,7 @@ def bootstrap_consensus(
         support=support,
         consensus_clades=kept,
         n_trees=len(mfw_values),
+        edges=dict(edge_counts),
         params=dict(
             distance=distance, linkage_method=linkage_method,
             consensus_strength=consensus_strength,
@@ -269,3 +287,62 @@ def plot_bct(bct: BCTResult, *, ax=None):
     )
     ax.figure.tight_layout()
     return ax.figure
+
+
+# --- network export ---------------------------------------------------------
+
+def network_nodes(bct: BCTResult) -> pd.DataFrame:
+    """Gephi-style node table (``Id``, ``Label``, ``Group``) for the samples.
+    ``Group`` is the class label (name before the first underscore)."""
+    return pd.DataFrame(
+        [{"Id": l, "Label": l, "Group": str(l).split("_", 1)[0]} for l in bct.labels]
+    )
+
+
+def network_edges(bct: BCTResult) -> pd.DataFrame:
+    """Gephi-style edge table (``Source``, ``Target``, ``Weight``) from the
+    bootstrap consensus: ``Weight`` is the number of MFW settings in which the two
+    samples were nearest neighbours. Sorted by weight, heaviest first."""
+    rows = []
+    for pair, w in bct.edges.items():
+        a, b = sorted(pair)
+        rows.append({"Source": a, "Target": b, "Weight": int(w)})
+    rows.sort(key=lambda r: (-r["Weight"], r["Source"], r["Target"]))
+    return pd.DataFrame(rows, columns=["Source", "Target", "Weight"])
+
+
+def write_gexf(bct: BCTResult, path: str) -> str:
+    """Write the consensus network to a GEXF 1.3 file (nodes carry a ``group``
+    attribute; edges carry their weight), readable by Gephi. Mirrors the output
+    of stylo's ``stylo.network`` / ``network.tables`` as a reimplementation —
+    edge weights come from pystylo's consensus, not stylo's networkD3 driver.
+    Returns ``path``."""
+    import xml.etree.ElementTree as ET
+
+    nodes = network_nodes(bct)
+    edges = network_edges(bct)
+    ns = "http://gexf.net/1.3"
+    ET.register_namespace("", ns)
+    gexf = ET.Element(f"{{{ns}}}gexf", {"version": "1.3"})
+    graph = ET.SubElement(gexf, f"{{{ns}}}graph", {"defaultedgetype": "undirected"})
+    attrs = ET.SubElement(graph, f"{{{ns}}}attributes", {"class": "node"})
+    ET.SubElement(attrs, f"{{{ns}}}attribute", {"id": "0", "title": "group", "type": "string"})
+
+    nodes_el = ET.SubElement(graph, f"{{{ns}}}nodes")
+    for _, row in nodes.iterrows():
+        node = ET.SubElement(
+            nodes_el, f"{{{ns}}}node", {"id": str(row["Id"]), "label": str(row["Label"])}
+        )
+        avs = ET.SubElement(node, f"{{{ns}}}attvalues")
+        ET.SubElement(avs, f"{{{ns}}}attvalue", {"for": "0", "value": str(row["Group"])})
+
+    edges_el = ET.SubElement(graph, f"{{{ns}}}edges")
+    for i, row in enumerate(edges.itertuples(index=False)):
+        ET.SubElement(
+            edges_el, f"{{{ns}}}edge",
+            {"id": str(i), "source": str(row.Source), "target": str(row.Target),
+             "weight": str(row.Weight)},
+        )
+
+    ET.ElementTree(gexf).write(path, encoding="UTF-8", xml_declaration=True)
+    return path
