@@ -47,10 +47,10 @@ with `?topic` or in the
 | `perform.nsc` | `classify(method="nsc")` | ✅ | scikit-learn `NearestCentroid` |
 | `perform.svm` | `classify(method="svm")` | ✅ | scikit-learn `SVC` |
 | `performance.measures` | `performance_measures` / `ClassificationResult.performance` | ✅ | precision/recall/F + macro averages |
-| `plot.sample.size` | — | ⬜ | |
+| `plot.sample.size` | `plot_sample_size` | ✅ | accuracy/diversity vs sample size |
 | `rolling.classify` | `rolling_classify` | ✅ | |
 | `rolling.delta` | `rolling_classify(method="delta")` | 🟡 | no dedicated function |
-| `samplesize.penalize` | — | ⬜ | minimal-sample-size search |
+| `samplesize.penalize` | `sample_size_penalize` | ✅ | Monte-Carlo sample-size diagnostic (Delta) |
 | `stylo` | `stylo` | ✅ | data pipeline + plots |
 | `stylo.default.settings` | (keyword args) | 🟡 | no settings object; pass arguments |
 | `stylo.network` | `bootstrap_consensus` + `network_edges` / `write_gexf` | ✅ | consensus network, GEXF/CSV export |
@@ -64,8 +64,7 @@ with `?topic` or in the
 
 ## Not yet ported
 
-The main functional gaps are: **`parse.pos.tags`**,
-**`plot.sample.size`** / **`samplesize.penalize`**, and the bundled example
+The main functional gaps are: **`parse.pos.tags`** and the bundled example
 datasets (`galbraith`, `lee`, `novels`). The non-Delta
 classifiers and the Imposters method wrap scikit-learn, so they reproduce stylo's
 behaviour but not its exact numbers (R uses `class`, `e1071` and `pamr`).

@@ -39,6 +39,7 @@ from .classification import (
     rolling_classify,
 )
 from .plotting import plot_cv_accuracy, plot_dendrogram, plot_mds, plot_pca
+from .samplesize import SampleSizeResult, plot_sample_size, sample_size_penalize
 from .consensus import (
     BCTResult,
     bootstrap_consensus,
@@ -96,6 +97,9 @@ __all__ = [
     "plot_pca",
     "plot_mds",
     "plot_cv_accuracy",
+    "sample_size_penalize",
+    "plot_sample_size",
+    "SampleSizeResult",
     "bootstrap_consensus",
     "plot_bct",
     "BCTResult",

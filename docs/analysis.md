@@ -93,3 +93,25 @@ Classical (Torgerson) MDS scatter from a precomputed distance matrix.
 
 Plot cross-validation accuracy against the MFW band (takes a `CVResult`), marking the
 best setting.
+
+## Sample-size diagnostics
+
+```python
+res = pystylo.sample_size_penalize(
+    corpus_dir="corpus/", mfw=(100, 200, 500),
+    sample_size_coverage=range(100, 5001, 100), iterations=100, random_state=0,
+)
+pystylo.plot_sample_size(res, target="Austen_Emma", variable="accuracy")
+```
+
+`sample_size_penalize` ports stylo's `samplesize.penalize`: for each tested text it
+draws `iterations` random samples of each size in `sample_size_coverage` and
+classifies them (Delta) against the other texts at each MFW setting, returning a
+`SampleSizeResult` with per-text **accuracy** (fraction attributed to the true class)
+and **diversity** (Simpson's index of the predicted classes) tables — rows = MFW,
+columns = sample size. `plot_sample_size` draws one text's curves (one line per MFW),
+after stylo's `plot.sample.size`. Being Monte-Carlo, this is behavioural (seed with
+`random_state`); only the Delta classifier is supported.
+
+!!! note "R stylo reference"
+    `?samplesize.penalize`, `?plot.sample.size`.
