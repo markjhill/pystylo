@@ -100,6 +100,19 @@ General Imposters (GI) verification after Koppel & Winter / stylo's `imposters`.
 drawn; the test document's nearest reference neighbour is tallied by class, and the
 score is the proportion of rounds each class wins.
 
+### `imposters_optimize(reference, ...)`
+
+```python
+opt = pystylo.imposters_optimize(reference, *, parameter_incr=0.01, random_state=None, ...)
+# -> ImpostersOptimization(p1, p2, c_at_1)
+```
+
+Tune the GI decision thresholds `(p1, p2)`, after stylo's `imposters.optimize`. A
+leave-one-out pass over the labelled `reference` set (classes with a single sample
+are dropped) runs `imposters` for each held-out document; the scores are rescaled by
+candidate `(p1, p2)` pairs on a `parameter_incr` grid (the Kestemont et al. score
+shift) and the pair maximising **c@1** is returned. Like `imposters` this is
+stochastic — pass `random_state` for reproducibility.
+
 !!! note "R stylo reference"
-    `?imposters` (and the obsolete `?perform.impostors`); `?imposters.optimize`
-    for parameter tuning is not ported.
+    `?imposters` (and the obsolete `?perform.impostors`), `?imposters.optimize`.

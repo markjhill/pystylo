@@ -506,6 +506,113 @@ def imposters(
     return pd.Series({c: tallies[c] / total for c in classes}, name="imposters_score")
 
 
+@dataclass
+class ImpostersOptimization:
+    """Optimal GI score-shifting thresholds from :func:`imposters_optimize`.
+
+    ``p1``/``p2`` are the lower/upper thresholds; ``c_at_1`` is the c@1 score
+    achieved on the reference set at that pair.
+    """
+
+    p1: float
+    p2: float
+    c_at_1: float
+
+
+def _rescale(score: float, p1: float, p2: float) -> float:
+    """Kestemont et al. GI score shift (stylo's ``rescale``)."""
+    if score < p1:
+        return p1 * score
+    if score <= p2:
+        return 0.5
+    return p2 + (1.0 - p2) * score
+
+
+def _c_at_1(predicted, expected) -> float:
+    """c@1 (Peñas & Rodríguez), stylo's ``c_at_1``: rewards abstentions (0.5)
+    in proportion to accuracy on the answered cases."""
+    N = len(predicted)
+    if N == 0:
+        return 0.0
+    nc = nu = 0
+    for p, e in zip(predicted, expected):
+        if p == 0.5:
+            nu += 1
+        elif (p > 0.5) == (e > 0.5):
+            nc += 1
+    return (1.0 / N) * (nc + nu * nc / N)
+
+
+def imposters_optimize(
+    reference: CorpusArg,
+    *,
+    classes: Optional[List[str]] = None,
+    parameter_incr: float = 0.01,
+    distance: str = "wurzburg",
+    iterations: int = 100,
+    features_proportion: float = 0.5,
+    mfw_max: int = 500,
+    random_state: Optional[int] = None,
+    analyzed_features: str = "w",
+    ngram_size: int = 1,
+    lang: str = "English.all",
+    preserve_case: bool = False,
+) -> ImpostersOptimization:
+    """Tune the GI decision thresholds (``p1``, ``p2``), after stylo's
+    ``imposters.optimize``.
+
+    Over a leave-one-out pass of the labelled ``reference`` set (classes with only
+    one sample are dropped), :func:`imposters` is run for each held-out document.
+    The resulting scores are rescaled by candidate ``(p1, p2)`` thresholds on a
+    ``parameter_incr`` grid, and the pair maximising c@1 is returned.
+
+    Because :func:`imposters` is stochastic, this is a faithful port of the
+    algorithm rather than bit-for-bit identical to stylo; pass ``random_state`` for
+    reproducibility. The optimum is taken as the smallest ``(p1, p2)`` achieving the
+    best c@1 (stylo's own index extraction is quirky; the scores are the same).
+    """
+    from collections import Counter
+
+    tok = dict(features=analyzed_features, ngram_size=ngram_size, lang=lang, preserve_case=preserve_case)
+    ref = _coerce(reference, tok, "reference")
+    names = list(ref.texts.keys())
+    labels = classes if (classes and len(classes) == len(names)) else _labels(names)
+
+    counts = Counter(labels)
+    keep = [n for n, l in zip(names, labels) if counts[l] > 1]
+    kept_labels = [l for n, l in zip(names, labels) if counts[l] > 1]
+    if len(set(kept_labels)) < 2:
+        raise ValueError("imposters_optimize needs >= 2 classes each with > 1 sample")
+    classes_all = sorted(set(kept_labels))
+
+    base = dict(
+        distance=distance, iterations=iterations, features_proportion=features_proportion,
+        mfw_max=mfw_max, random_state=random_state, analyzed_features=analyzed_features,
+        ngram_size=ngram_size, lang=lang, preserve_case=preserve_case,
+    )
+    predicted_scores: List[float] = []
+    expected_scores: List[float] = []
+    for name, true in zip(keep, kept_labels):
+        rest = _subset(ref, [n for n in keep if n != name])
+        test_cp = _subset(ref, [name])
+        series = imposters(test_cp, rest, **base).reindex(classes_all).fillna(0.0)
+        predicted_scores.extend(float(series[c]) for c in classes_all)
+        expected_scores.extend(1.0 if c == true else 0.0 for c in classes_all)
+
+    steps = int(round(1.0 / parameter_incr))
+    grid = [round(k * parameter_incr, 10) for k in range(steps + 1)]
+    best = ImpostersOptimization(p1=0.0, p2=1.0, c_at_1=-1.0)
+    for p1 in grid:
+        for p2 in grid:
+            if p2 < p1:
+                continue
+            pred = [_rescale(s, p1, p2) for s in predicted_scores]
+            fit = _c_at_1(pred, expected_scores)
+            if fit > best.c_at_1:
+                best = ImpostersOptimization(p1=p1, p2=p2, c_at_1=fit)
+    return best
+
+
 # --- cross-validation across an MFW band ------------------------------------
 
 def _subset(cp: Corpus, names) -> Corpus:

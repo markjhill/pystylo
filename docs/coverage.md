@@ -27,7 +27,7 @@ with `?topic` or in the
 | `gui.oppose` | — | ⬜ | call `oppose` directly |
 | `gui.stylo` | `gui` / `build_gui` | 🟡 | one combined panel |
 | `imposters` | `imposters` | ✅ | |
-| `imposters.optimize` | — | ⬜ | parameter tuning |
+| `imposters.optimize` | `imposters_optimize` | ✅ | tunes p1/p2 via c@1 (behavioural) |
 | `lee` | — | ⬜ | bundled example dataset |
 | `load.corpus` | `load_corpus` | ✅ | |
 | `load.corpus.and.parse` | `load_corpus` | ✅ | load + tokenise in one step |
@@ -64,7 +64,7 @@ with `?topic` or in the
 
 ## Not yet ported
 
-The main functional gaps are: **`parse.pos.tags`**, **`imposters.optimize`**,
+The main functional gaps are: **`parse.pos.tags`**,
 **`plot.sample.size`** / **`samplesize.penalize`**, and the bundled example
 datasets (`galbraith`, `lee`, `novels`). The non-Delta
 classifiers and the Imposters method wrap scikit-learn, so they reproduce stylo's

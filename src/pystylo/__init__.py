@@ -29,10 +29,12 @@ from .analysis import StyloResult, stylo
 from .classification import (
     ClassificationResult,
     CVResult,
+    ImpostersOptimization,
     PerformanceMeasures,
     classify,
     cross_validate,
     imposters,
+    imposters_optimize,
     performance_measures,
     rolling_classify,
 )
@@ -84,6 +86,8 @@ __all__ = [
     "cross_validate",
     "rolling_classify",
     "imposters",
+    "imposters_optimize",
+    "ImpostersOptimization",
     "ClassificationResult",
     "CVResult",
     "performance_measures",
