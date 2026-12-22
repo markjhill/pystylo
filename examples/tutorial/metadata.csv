@@ -1,131 +1,351 @@
-id,author,title,genre,period,gender,nat,slug,tokens
-940,Cooper,Last of the Mohicans,adventure,early19,M,US,Cooper_adventure_940,148876
-3285,Cooper,The Deerslayer,adventure,early19,M,US,Cooper_adventure_3285,213444
-4047,Green,Leavenworth Case,adventure,late,F,US,Green_adventure_4047,112087
-21617,Green,That Affair Next Door,adventure,late,F,US,Green_adventure_21617,105235
-60,Orczy,Scarlet Pimpernel,adventure,late,F,BR,Orczy_adventure_60,85603
-434,Rinehart,Circular Staircase,adventure,late,F,US,Rinehart_adventure_434,71250
-558,Buchan,Thirty-Nine Steps,adventure,late,M,BR,Buchan_adventure_558,41647
-78,Burroughs,Tarzan of the Apes,adventure,late,M,US,Burroughs_adventure_78,86784
-1661,Doyle,Adventures of Sherlock Holmes,adventure,late,M,BR,Doyle_adventure_1661,105110
-2852,Doyle,Hound of the Baskervilles,adventure,late,M,BR,Doyle_adventure_2852,59732
-2097,Doyle,Sign of the Four,adventure,late,M,BR,Doyle_adventure_2097,43480
-2166,Haggard,King Solomon's Mines,adventure,late,M,BR,Haggard_adventure_2166,82941
-1724,Haggard,She,adventure,late,M,BR,Haggard_adventure_1724,120979
-18833,Henty,With Clive in India,adventure,late,M,BR,Henty_adventure_18833,120724
-95,Hope,Prisoner of Zenda,adventure,late,M,BR,Hope_adventure_95,54895
-215,London,Call of the Wild,adventure,late,M,US,London_adventure_215,32103
-910,London,White Fang,adventure,late,M,US,London_adventure_910,72969
-120,Stevenson,Treasure Island,adventure,late,M,BR,Stevenson_adventure_120,70055
-421,Stevenson,Kidnapped,adventure,late,M,BR,Stevenson_adventure_421,82927
-1298,Wister,The Virginian,adventure,late,M,US,Wister_adventure_1298,132544
-155,Collins,The Moonstone,adventure,victorian,M,BR,Collins_adventure_155,198901
-4606,Reade,Never Too Late to Mend,adventure,victorian,M,BR,Reade_adventure_4606,259193
-113,Burnett,Secret Garden,children,late,F,BR,Burnett_children_113,82863
-146,Burnett,Little Princess,children,late,F,BR,Burnett_children_146,66932
-45,Montgomery,Anne of Green Gables,children,late,F,CA,Montgomery_children_45,106750
-778,Nesbit,Five Children,children,late,F,BR,Nesbit_children_778,53018
-1874,Nesbit,Railway Children,children,late,F,BR,Nesbit_children_1874,59752
-1450,Porter,Pollyanna,children,late,F,US,Porter_children_1450,56922
-498,Wiggin,Rebecca of Sunnybrook,children,late,F,US,Wiggin_children_498,73888
-16,Barrie,Peter,children,late,M,BR,Barrie_children_16,47837
-55,Baum,Wonderful Wizard of Oz,children,late,M,US,Baum_children_55,39912
-54,Baum,Marvelous Land of Oz,children,late,M,US,Baum_children_54,42458
-289,Grahame,Wind in the Willows,children,late,M,BR,Grahame_children_289,59929
-236,Kipling,The Jungle Book,children,late,M,BR,Kipling_children_236,51744
-2226,Kipling,Kim,children,late,M,BR,Kipling_children_2226,106842
-74,Twain,Tom Sawyer,children,late,M,US,Twain_children_74,73844
-76,Twain,Huckleberry Finn,children,late,M,US,Twain_children_76,116563
-646,Ballantyne,Coral Island,children,victorian,M,BR,Ballantyne_children_646,99870
-11,Carroll,Alice's Adventures in Wonderland,children,victorian,M,BR,Carroll_children_11,27281
-12,Carroll,Through the Looking-Glass,children,victorian,M,BR,Carroll_children_12,30856
-1018,Kingsley,Water-Babies,children,victorian,M,BR,Kingsley_children_1018,69341
-708,MacDonald,Princess and the Goblin,children,victorian,M,BR,MacDonald_children_708,51151
-225,MacDonald,Back of the North Wind,children,victorian,M,BR,MacDonald_children_225,88972
-3268,Radcliffe,Mysteries of Udolpho,gothic,early19,F,BR,Radcliffe_gothic_3268,293161
-74640,Radcliffe,The Italian,gothic,early19,F,BR,Radcliffe_gothic_74640,53954
-84,Shelley,Frankenstein,gothic,early19,F,BR,Shelley_gothic_84,75174
-18247,Shelley,The Last Man,gothic,early19,F,BR,Shelley_gothic_18247,176180
-792,Brown,Wieland,gothic,early19,M,US,Brown_gothic_792,82777
-53685,Maturin,Melmoth,gothic,early19,M,BR,Maturin_gothic_53685,57461
-2147,Poe,Works of Edgar Allan Poe,gothic,early19,M,US,Poe_gothic_2147,91218
-2148,Poe,Works of Edgar Allan Poe,gothic,early19,M,US,Poe_gothic_2148,96462
-42332,Corelli,Sorrows of Satan,gothic,late,F,BR,Corelli_gothic_42332,163008
-42,Stevenson,Jekyll,gothic,late,M,BR,Stevenson_gothic_42,25927
-345,Stoker,Dracula,gothic,late,M,BR,Stoker_gothic_345,162452
-3781,Stoker,Jewel of Seven Stars,gothic,late,M,BR,Stoker_gothic_3781,90347
-174,Wilde,Dorian Gray,gothic,late,M,BR,Wilde_gothic_174,79890
-8954,Braddon,Lady Audley,gothic,victorian,F,BR,Braddon_gothic_8954,149722
-48020,Braddon,Aurora Floyd,gothic,victorian,F,BR,Braddon_gothic_48020,60054
-3322,Wood,East Lynne,gothic,victorian,F,BR,Wood_gothic_3322,210498
-583,Collins,Woman in White,gothic,victorian,M,BR,Collins_gothic_583,249203
-33,Hawthorne,The Scarlet Letter,gothic,victorian,M,US,Hawthorne_gothic_33,84332
-77,Hawthorne,Seven Gables,gothic,victorian,M,US,Hawthorne_gothic_77,106806
-14851,LeFanu,Uncle Silas,gothic,victorian,M,BR,LeFanu_gothic_14851,165190
-37172,LeFanu,In a Glass Darkly,gothic,victorian,M,BR,LeFanu_gothic_37172,40510
-63337,Shelley,Valperga,historical,early19,F,BR,Shelley_historical_63337,54680
-2034,Scott,Waverley,historical,early19,M,BR,Scott_historical_2034,182138
-82,Scott,Ivanhoe,historical,early19,M,BR,Scott_historical_82,194263
-7023,Scott,Rob Roy,historical,early19,M,BR,Scott_historical_7023,94998
-5365,Churchill,Richard Carvel,historical,late,M,US,Churchill_historical_5365,25808
-73,Crane,Red Badge of Courage,historical,late,M,US,Crane_historical_73,46904
-903,Doyle,The White Company,historical,late,M,BR,Doyle_historical_903,151238
-1896,Weyman,Under the Red Robe,historical,late,M,BR,Weyman_historical_1896,64908
-24020,Eliot,Romola,historical,victorian,F,BR,Eliot_historical_24020,229821
-5274,Yonge,Chaplet of Pearls,historical,victorian,F,BR,Yonge_historical_5274,182688
-49850,Ainsworth,Tower of London,historical,victorian,M,BR,Ainsworth_historical_49850,187432
-840,Blackmore,Lorna Doone,historical,victorian,M,BR,Blackmore_historical_840,273017
-98,Dickens,Tale of Two Cities,historical,victorian,M,BR,Dickens_historical_98,137529
-6308,Kingsley,Hypatia,historical,victorian,M,BR,Kingsley_historical_6308,168989
-1565,Lytton,Last Days of Pompeii,historical,victorian,M,BR,Lytton_historical_1565,151719
-1366,Reade,Cloister and the Hearth,historical,victorian,M,BR,Reade_historical_1366,280457
-1342,Austen,Pride and Prejudice,realist,early19,F,BR,Austen_realist_1342,128195
-161,Austen,Sense and Sensibility,realist,early19,F,BR,Austen_realist_161,120500
-141,Austen,Mansfield Park,realist,early19,F,BR,Austen_realist_141,161085
-6053,Burney,Evelina,realist,early19,F,BR,Burney_realist_6053,156296
-1473,Edgeworth,The Absentee,realist,early19,F,BR,Edgeworth_realist_1473,103906
-1424,Edgeworth,Castle Rackrent,realist,early19,F,BR,Edgeworth_realist_1424,45733
-12669,Ferrier,Marriage,realist,early19,F,BR,Ferrier_realist_12669,160929
-76018,Sedgwick,Hope Leslie,realist,early19,F,US,Sedgwick_realist_76018,66390
-1310,Galt,Annals of the Parish,realist,early19,M,BR,Galt_realist_1310,65909
-21331,Morier,Hajji Baba,realist,early19,M,BR,Morier_realist_21331,186251
-9909,Peacock,Nightmare Abbey,realist,early19,M,BR,Peacock_realist_9909,27427
-24,Cather,O Pioneers,realist,late,F,US,Cather_realist_24,56794
-242,Cather,ntonia,realist,late,F,US,Cather_realist_242,82851
-160,Chopin,The Awakening,realist,late,F,US,Chopin_realist_160,65020
-367,Jewett,Pointed Firs,realist,late,F,US,Jewett_realist_367,42516
-1441,Schreiner,African Farm,realist,late,F,BR,Schreiner_realist_1441,102906
-24898,Ward,Robert Elsmere,realist,late,F,BR,Ward_realist_24898,288558
-284,Wharton,House of Mirth,realist,late,F,US,Wharton_realist_284,132856
-541,Wharton,Age of Innocence,realist,late,F,US,Wharton_realist_541,102025
-4517,Wharton,Ethan Frome,realist,late,F,US,Wharton_realist_4517,35574
-5247,Bennett,Old Wives' Tale,realist,late,M,BR,Bennett_realist_5247,217228
-233,Dreiser,Sister Carrie,realist,late,M,US,Dreiser_realist_233,159668
-1709,Gissing,New Grub Street,realist,late,M,BR,Gissing_realist_1709,190064
-4313,Gissing,The Odd Women,realist,late,M,BR,Gissing_realist_4313,141182
-110,Hardy,Tess of the d'Urbervilles,realist,late,M,BR,Hardy_realist_110,153197
-27,Hardy,Far from the Madding Crowd,realist,late,M,BR,Hardy_realist_27,140756
-143,Hardy,Mayor of Casterbridge,realist,late,M,BR,Hardy_realist_143,118201
-154,Howells,Silas Lapham,realist,late,M,US,Howells_realist_154,129374
-8203,Howells,A Modern Instance,realist,late,M,US,Howells_realist_8203,156535
-2870,James,Washington Square,realist,late,M,US,James_realist_2870,65127
-19717,James,The Bostonians,realist,late,M,US,James_realist_19717,79581
-177,James,The American,realist,late,M,US,James_realist_177,136349
-514,Alcott,Little Women,realist,victorian,F,US,Alcott_realist_514,190627
-2787,Alcott,An Old-Fashioned Girl,realist,victorian,F,US,Alcott_realist_2787,102336
-145,Eliot,Middlemarch,realist,victorian,F,BR,Eliot_realist_145,321900
-6688,Eliot,Mill on the Floss,realist,victorian,F,BR,Eliot_realist_6688,212767
-507,Eliot,Adam Bede,realist,victorian,F,BR,Eliot_realist_507,221340
-4276,Gaskell,North and South,realist,victorian,F,BR,Gaskell_realist_4276,185428
-2153,Gaskell,Mary Barton,realist,victorian,F,BR,Gaskell_realist_2153,162396
-394,Gaskell,Cranford,realist,victorian,F,BR,Gaskell_realist_394,72216
-41286,Oliphant,Miss Marjoribanks,realist,victorian,F,BR,Oliphant_realist_41286,206741
-203,Stowe,Uncle Tom,realist,victorian,F,US,Stowe_realist_203,187298
-18689,Warner,"Wide, Wide World",realist,victorian,F,US,Warner_realist_18689,252973
-766,Dickens,David Copperfield,realist,victorian,M,BR,Dickens_realist_766,361748
-1400,Dickens,Great Expectations,realist,victorian,M,BR,Dickens_realist_1400,187829
-730,Dickens,Oliver Twist,realist,victorian,M,BR,Dickens_realist_730,161101
-599,Thackeray,Vanity Fair,realist,victorian,M,BR,Thackeray_realist_599,304664
-619,Trollope,The Warden,realist,victorian,M,BR,Trollope_realist_619,72171
-2432,Trollope,Barchester Towers,realist,victorian,M,BR,Trollope_realist_2432,197841
-3166,Trollope,Doctor Thorne,realist,victorian,M,BR,Trollope_realist_3166,218130
+id,author,title,genre,period,gender,nat,slug,tokens,source
+940,CooperJamesFenimore,Last of the Mohicans,adventure,early19,M,US,CooperJamesFenimore_adventure_940,148876,pin
+3285,CooperJamesFenimore,The Deerslayer,adventure,early19,M,US,CooperJamesFenimore_adventure_3285,213444,pin
+1880,CooperJamesFenimore,"The Pathfinder; Or, The Inland Sea",adventure,early19,M,US,CooperJamesFenimore_adventure_1880,177926,extra
+2275,CooperJamesFenimore,"The Pioneers; Or, The Sources of the Susquehanna",adventure,early19,M,US,CooperJamesFenimore_adventure_2275,172492,extra
+2282,CooperJamesFenimore,"Tales for Fifteen; Or, Imagination and Heart",adventure,early19,M,US,CooperJamesFenimore_adventure_2282,40677,extra
+4047,GreenAnnaKatharine,Leavenworth Case,adventure,late,F,US,GreenAnnaKatharine_adventure_4047,112087,pin
+21617,GreenAnnaKatharine,That Affair Next Door,adventure,late,F,US,GreenAnnaKatharine_adventure_21617,105235,pin
+1167,GreenAnnaKatharine,A Strange Disappearance,adventure,late,F,US,GreenAnnaKatharine_adventure_1167,51844,extra
+1851,GreenAnnaKatharine,The Woman in the Alcove,adventure,late,F,US,GreenAnnaKatharine_adventure_1851,67512,extra
+1857,GreenAnnaKatharine,Initials Only,adventure,late,F,US,GreenAnnaKatharine_adventure_1857,86538,extra
+4989,MeadeLT,A Sweet Girl Graduate,adventure,late,F,BR,MeadeLT_adventure_4989,74940,extra
+6142,MeadeLT,A Girl of the People,adventure,late,F,BR,MeadeLT_adventure_6142,58490,extra
+6899,MeadeLT,The Children's Pilgrimage,adventure,late,F,BR,MeadeLT_adventure_6899,83651,extra
+60,Orczy,Scarlet Pimpernel,adventure,late,F,BR,Orczy_adventure_60,85603,pin
+1752,Orczy,El Dorado: An Adventure of the Scarlet Pimpernel,adventure,late,F,BR,Orczy_adventure_1752,124278,extra
+2785,Orczy,The Elusive Pimpernel,adventure,late,F,BR,Orczy_adventure_2785,83785,extra
+5090,Orczy,I will repay,adventure,late,F,BR,Orczy_adventure_5090,63813,extra
+434,RinehartMaryRoberts,Circular Staircase,adventure,late,F,US,RinehartMaryRoberts_adventure_434,71250,pin
+330,RinehartMaryRoberts,Where There's a Will,adventure,late,F,US,RinehartMaryRoberts_adventure_330,66041,extra
+366,RinehartMaryRoberts,Bab: A Sub-Deb,adventure,late,F,US,RinehartMaryRoberts_adventure_366,49302,extra
+1214,RinehartMaryRoberts,The Street of Seven Stars,adventure,late,F,US,RinehartMaryRoberts_adventure_1214,76277,extra
+558,BuchanJohn,Thirty-Nine Steps,adventure,late,M,BR,BuchanJohn_adventure_558,41647,pin
+559,BuchanJohn,Greenmantle,adventure,late,M,BR,BuchanJohn_adventure_559,100305,extra
+560,BuchanJohn,Mr. Standfast,adventure,late,M,BR,BuchanJohn_adventure_560,131274,extra
+611,BuchanJohn,Prester John,adventure,late,M,BR,BuchanJohn_adventure_611,77043,extra
+78,BurroughsEdgarRice,Tarzan of the Apes,adventure,late,M,US,BurroughsEdgarRice_adventure_78,86784,pin
+62,BurroughsEdgarRice,A princess of Mars,adventure,late,M,US,BurroughsEdgarRice_adventure_62,67561,extra
+64,BurroughsEdgarRice,The gods of Mars,adventure,late,M,US,BurroughsEdgarRice_adventure_64,83027,extra
+68,BurroughsEdgarRice,The warlord of Mars,adventure,late,M,US,BurroughsEdgarRice_adventure_68,57477,extra
+1661,DoyleArthur,Adventures of Sherlock Holmes,adventure,late,M,BR,DoyleArthur_adventure_1661,105110,pin
+2852,DoyleArthur,Hound of the Baskervilles,adventure,late,M,BR,DoyleArthur_adventure_2852,59732,pin
+2097,DoyleArthur,Sign of the Four,adventure,late,M,BR,DoyleArthur_adventure_2097,43480,pin
+2166,HaggardHRider,King Solomon's Mines,adventure,late,M,BR,HaggardHRider_adventure_2166,82941,pin
+1724,HaggardHRider,She,adventure,late,M,BR,HaggardHRider_adventure_1724,120979,pin
+711,HaggardHRider,Allan Quatermain,adventure,late,M,BR,HaggardHRider_adventure_711,107149,extra
+1207,HaggardHRider,Nada the Lily,adventure,late,M,BR,HaggardHRider_adventure_1207,117800,extra
+1368,HaggardHRider,"When the World Shook
+Being an Account of the Great Adventur",adventure,late,M,BR,HaggardHRider_adventure_1368,120884,extra
+18833,HentyGA,With Clive in India,adventure,late,M,BR,HentyGA_adventure_18833,120724,pin
+2805,HentyGA,With Lee in Virginia: A Story of the American Civil War,adventure,late,M,BR,HentyGA_adventure_2805,124435,extra
+3429,HentyGA,St. George for England,adventure,late,M,BR,HentyGA_adventure_3429,99871,extra
+3674,HentyGA,"The Dragon and the Raven; Or, The Days of King Alfred",adventure,late,M,BR,HentyGA_adventure_3674,82488,extra
+95,HopeAnthony,Prisoner of Zenda,adventure,late,M,BR,HopeAnthony_adventure_95,54895,pin
+428,HopeAnthony,Frivolous Cupid,adventure,late,M,BR,HopeAnthony_adventure_428,30628,extra
+1203,HopeAnthony,Dolly Dialogues,adventure,late,M,BR,HopeAnthony_adventure_1203,28786,extra
+215,LondonJack,Call of the Wild,adventure,late,M,US,LondonJack_adventure_215,32103,pin
+910,LondonJack,White Fang,adventure,late,M,US,LondonJack_adventure_910,72969,pin
+310,LondonJack,Before Adam,adventure,late,M,US,LondonJack_adventure_310,39242,extra
+710,LondonJack,"Love of Life, and Other Stories",adventure,late,M,US,LondonJack_adventure_710,48756,extra
+120,StevensonRobert,Treasure Island,adventure,late,M,BR,StevensonRobert_adventure_120,70055,pin
+421,StevensonRobert,Kidnapped,adventure,late,M,BR,StevensonRobert_adventure_421,82927,pin
+1298,WisterOwen,The Virginian,adventure,late,M,US,WisterOwen_adventure_1298,132544,pin
+1385,WisterOwen,Lin McLean,adventure,late,M,US,WisterOwen_adventure_1385,71333,extra
+1386,WisterOwen,Lady Baltimore,adventure,late,M,US,WisterOwen_adventure_1386,96014,extra
+1390,WisterOwen,"The Jimmyjohn Boss, and Other Stories",adventure,late,M,US,WisterOwen_adventure_1390,65829,extra
+155,CollinsWilkie,The Moonstone,adventure,victorian,M,BR,CollinsWilkie_adventure_155,198901,pin
+4606,ReadeCharles,Never Too Late to Mend,adventure,victorian,M,BR,ReadeCharles_adventure_4606,259193,pin
+113,BurnettFrances,Secret Garden,children,late,F,BR,BurnettFrances_children_113,82863,pin
+146,BurnettFrances,Little Princess,children,late,F,BR,BurnettFrances_children_146,66932,pin
+384,BurnettFrances,The Lost Prince,children,late,F,BR,BurnettFrances_children_384,100022,extra
+459,BurnettFrances,The White People,children,late,F,BR,BurnettFrances_children_459,21615,extra
+460,BurnettFrances,The Dawn of a To-morrow,children,late,F,BR,BurnettFrances_children_460,18808,extra
+45,MontgomeryLM,Anne of Green Gables,children,late,F,CA,MontgomeryLM_children_45,106750,pin
+47,MontgomeryLM,Anne of Avonlea,children,late,F,CA,MontgomeryLM_children_47,91921,extra
+51,MontgomeryLM,Anne of the Island,children,late,F,CA,MontgomeryLM_children_51,79923,extra
+316,MontgomeryLM,The Golden Road,children,late,F,CA,MontgomeryLM_children_316,78327,extra
+778,NesbitE,Five Children,children,late,F,BR,NesbitE_children_778,53018,pin
+1874,NesbitE,Railway Children,children,late,F,BR,NesbitE_children_1874,59752,pin
+770,NesbitE,"The Story of the Treasure Seekers
+Being the Adventures of t",children,late,F,BR,NesbitE_children_770,54152,extra
+794,NesbitE,The Wouldbegoods: Being the Further Adventures of the Treasu,children,late,F,BR,NesbitE_children_794,80271,extra
+836,NesbitE,The Phoenix and the Carpet,children,late,F,BR,NesbitE_children_836,63658,extra
+1450,PorterEleanor,Pollyanna,children,late,F,US,PorterEleanor_children_1450,56922,pin
+361,PorterEleanor,Miss Billy — Married,children,late,F,US,PorterEleanor_children_361,77196,extra
+362,PorterEleanor,Miss Billy's Decision,children,late,F,US,PorterEleanor_children_362,70830,extra
+440,PorterEleanor,Just David,children,late,F,US,PorterEleanor_children_440,60154,extra
+498,WigginKateDouglas,Rebecca of Sunnybrook,children,late,F,US,WigginKateDouglas_children_498,73888,pin
+936,WigginKateDouglas,The Village Watch-Tower,children,late,F,US,WigginKateDouglas_children_936,42510,extra
+1033,WigginKateDouglas,Rose o' the River,children,late,F,US,WigginKateDouglas_children_1033,27796,extra
+1217,WigginKateDouglas,"Penelope's Experiences in Scotland
+Being Extracts from the ",children,late,F,US,WigginKateDouglas_children_1217,58632,extra
+16,BarrieJM,Peter,children,late,M,BR,BarrieJM_children_16,47837,pin
+1376,BarrieJM,"The Little White Bird; Or, Adventures in Kensington Gardens",children,late,M,BR,BarrieJM_children_1376,66371,extra
+55,BaumLFrank,Wonderful Wizard of Oz,children,late,M,US,BaumLFrank_children_55,39912,pin
+54,BaumLFrank,Marvelous Land of Oz,children,late,M,US,BaumLFrank_children_54,42458,pin
+419,BaumLFrank,The Magic of Oz,children,late,M,US,BaumLFrank_children_419,39586,extra
+420,BaumLFrank,Dorothy and the Wizard in Oz,children,late,M,US,BaumLFrank_children_420,42072,extra
+436,BaumLFrank,"The Master Key
+An Electrical Fairy Tale Founded Upon the My",children,late,M,US,BaumLFrank_children_436,35019,extra
+289,GrahameKenneth,Wind in the Willows,children,late,M,BR,GrahameKenneth_children_289,59929,pin
+270,GrahameKenneth,Dream Days,children,late,M,BR,GrahameKenneth_children_270,38357,extra
+291,GrahameKenneth,The Golden Age,children,late,M,BR,GrahameKenneth_children_291,36213,extra
+236,KiplingRudyard,The Jungle Book,children,late,M,BR,KiplingRudyard_children_236,51744,pin
+2226,KiplingRudyard,Kim,children,late,M,BR,KiplingRudyard_children_2226,106842,pin
+556,KiplingRudyard,Rewards and Fairies,children,late,M,BR,KiplingRudyard_children_556,75406,extra
+557,KiplingRudyard,Puck of Pook's Hill,children,late,M,BR,KiplingRudyard_children_557,58358,extra
+74,TwainMark,Tom Sawyer,children,late,M,US,TwainMark_children_74,73844,pin
+76,TwainMark,Huckleberry Finn,children,late,M,US,TwainMark_children_76,116563,pin
+86,TwainMark,A Connecticut Yankee in King Arthur's Court,children,late,M,US,TwainMark_children_86,118371,extra
+91,TwainMark,Tom Sawyer Abroad,children,late,M,US,TwainMark_children_91,35559,extra
+93,TwainMark,"Tom Sawyer, Detective",children,late,M,US,TwainMark_children_93,24395,extra
+646,BallantyneRM,Coral Island,children,victorian,M,BR,BallantyneRM_children_646,99870,pin
+6357,BallantyneRM,"Snowflakes and Sunbeams; Or, The Young Fur-traders: A Tale o",children,victorian,M,BR,BallantyneRM_children_6357,123507,extra
+10929,BallantyneRM,The Dog Crusoe and His Master: A Story of Adventure in the W,children,victorian,M,BR,BallantyneRM_children_10929,86592,extra
+11602,BallantyneRM,The World of Ice,children,victorian,M,BR,BallantyneRM_children_11602,79012,extra
+11,CarrollLewis,Alice's Adventures in Wonderland,children,victorian,M,BR,CarrollLewis_children_11,27281,pin
+12,CarrollLewis,Through the Looking-Glass,children,victorian,M,BR,CarrollLewis_children_12,30856,pin
+620,CarrollLewis,Sylvie and Bruno,children,victorian,M,BR,CarrollLewis_children_620,65456,extra
+928,CarrollLewis,"Alice's Adventures in Wonderland
+HTML Edition",children,victorian,M,BR,CarrollLewis_children_928,26571,extra
+1018,KingsleyCharles,Water-Babies,children,victorian,M,BR,KingsleyCharles_children_1018,69341,pin
+708,MacDonaldGeorge,Princess and the Goblin,children,victorian,M,BR,MacDonaldGeorge_children_708,51151,pin
+225,MacDonaldGeorge,Back of the North Wind,children,victorian,M,BR,MacDonaldGeorge_children_225,88972,pin
+325,MacDonaldGeorge,Phantastes: A Faerie Romance for Men and Women,children,victorian,M,BR,MacDonaldGeorge_children_325,69365,extra
+709,MacDonaldGeorge,The Princess and Curdie,children,victorian,M,BR,MacDonaldGeorge_children_709,56262,extra
+1640,MacDonaldGeorge,Lilith: A Romance,children,victorian,M,BR,MacDonaldGeorge_children_1640,94747,extra
+3268,RadcliffeAnn,Mysteries of Udolpho,gothic,early19,F,BR,RadcliffeAnn_gothic_3268,293161,pin
+74640,RadcliffeAnn,The Italian,gothic,early19,F,BR,RadcliffeAnn_gothic_74640,53954,pin
+7371,RadcliffeAnn,A Sicilian Romance,gothic,early19,F,BR,RadcliffeAnn_gothic_7371,67862,extra
+84,ShelleyMary,Frankenstein,gothic,early19,F,BR,ShelleyMary_gothic_84,75174,pin
+18247,ShelleyMary,The Last Man,gothic,early19,F,BR,ShelleyMary_gothic_18247,176180,pin
+792,BrownCharlesBrockden,Wieland,gothic,early19,M,US,BrownCharlesBrockden_gothic_792,82777,pin
+8404,BrownCharlesBrockden,Jane Talbot,gothic,early19,M,US,BrownCharlesBrockden_gothic_8404,83332,extra
+53685,MaturinCharles,Melmoth,gothic,early19,M,BR,MaturinCharles_gothic_53685,57461,pin
+2147,PoeEdgar,Works of Edgar Allan Poe,gothic,early19,M,US,PoeEdgar_gothic_2147,91218,pin
+2148,PoeEdgar,Works of Edgar Allan Poe,gothic,early19,M,US,PoeEdgar_gothic_2148,96462,pin
+8893,PoeEdgar,Selections from Poe,gothic,early19,M,US,PoeEdgar_gothic_8893,67708,extra
+10947,PoeEdgar,The Best American Humorous Short Stories,gothic,early19,M,US,PoeEdgar_gothic_10947,106536,extra
+42332,CorelliMarie,Sorrows of Satan,gothic,late,F,BR,CorelliMarie_gothic_42332,163008,pin
+3823,CorelliMarie,Thelma,gothic,late,F,BR,CorelliMarie_gothic_3823,205158,extra
+3831,CorelliMarie,The Secret Power,gothic,late,F,BR,CorelliMarie_gothic_3831,93764,extra
+4251,CorelliMarie,The Life Everlasting: A Reality of Romance,gothic,late,F,BR,CorelliMarie_gothic_4251,130942,extra
+42,StevensonRobert,Jekyll,gothic,late,M,BR,StevensonRobert_gothic_42,25927,pin
+345,StokerBram,Dracula,gothic,late,M,BR,StokerBram_gothic_345,162452,pin
+3781,StokerBram,Jewel of Seven Stars,gothic,late,M,BR,StokerBram_gothic_3781,90347,pin
+1188,StokerBram,The Lair of the White Worm,gothic,late,M,BR,StokerBram_gothic_1188,55791,extra
+2520,StokerBram,The Man,gothic,late,M,BR,StokerBram_gothic_2520,104937,extra
+3095,StokerBram,The Lady of the Shroud,gothic,late,M,BR,StokerBram_gothic_3095,128456,extra
+174,WildeOscar,Dorian Gray,gothic,late,M,BR,WildeOscar_gothic_174,79890,pin
+773,WildeOscar,"Lord Arthur Savile's Crime; The Portrait of Mr. W.H., and Ot",gothic,late,M,BR,WildeOscar_gothic_773,39895,extra
+8954,BraddonME,Lady Audley,gothic,victorian,F,BR,BraddonME_gothic_8954,149722,pin
+48020,BraddonME,Aurora Floyd,gothic,victorian,F,BR,BraddonME_gothic_48020,60054,pin
+9052,BraddonME,The Golden Calf,gothic,victorian,F,BR,BraddonME_gothic_9052,161760,extra
+9102,BraddonME,Run to Earth: A Novel,gothic,victorian,F,BR,BraddonME_gothic_9102,187000,extra
+9189,BraddonME,Henry Dunbar: A Novel,gothic,victorian,F,BR,BraddonME_gothic_9189,156412,extra
+3322,WoodHenry,East Lynne,gothic,victorian,F,BR,WoodHenry_gothic_3322,210498,pin
+9192,WoodHenry,The Channings: A Story,gothic,victorian,F,BR,WoodHenry_gothic_9192,203928,extra
+15627,WoodHenry,Verner's Pride,gothic,victorian,F,BR,WoodHenry_gothic_15627,260293,extra
+16798,WoodHenry,Elster's Folly: A Novel,gothic,victorian,F,BR,WoodHenry_gothic_16798,150385,extra
+583,CollinsWilkie,Woman in White,gothic,victorian,M,BR,CollinsWilkie_gothic_583,249203,pin
+33,HawthorneNathaniel,The Scarlet Letter,gothic,victorian,M,US,HawthorneNathaniel_gothic_33,84332,pin
+77,HawthorneNathaniel,Seven Gables,gothic,victorian,M,US,HawthorneNathaniel_gothic_77,106806,pin
+508,HawthorneNathaniel,Twice-Told Tales,gothic,victorian,M,US,HawthorneNathaniel_gothic_508,85112,extra
+512,HawthorneNathaniel,Mosses from an old manse,gothic,victorian,M,US,HawthorneNathaniel_gothic_512,158493,extra
+513,HawthorneNathaniel,"The snow-image, and other twice-told tales",gothic,victorian,M,US,HawthorneNathaniel_gothic_513,73929,extra
+14851,LeFanu,Uncle Silas,gothic,victorian,M,BR,LeFanu_gothic_14851,165190,pin
+37172,LeFanu,In a Glass Darkly,gothic,victorian,M,BR,LeFanu_gothic_37172,40510,pin
+9502,LeFanu,The Room in the Dragon Volant,gothic,victorian,M,BR,LeFanu_gothic_9502,45063,extra
+9983,LeFanu,Wylder's Hand,gothic,victorian,M,BR,LeFanu_gothic_9983,173249,extra
+10007,LeFanu,Carmilla,gothic,victorian,M,BR,LeFanu_gothic_10007,28303,extra
+63337,ShelleyMary,Valperga,historical,early19,F,BR,ShelleyMary_historical_63337,54680,pin
+2034,ScottWalter,Waverley,historical,early19,M,BR,ScottWalter_historical_2034,182138,pin
+82,ScottWalter,Ivanhoe,historical,early19,M,BR,ScottWalter_historical_82,194263,pin
+7023,ScottWalter,Rob Roy,historical,early19,M,BR,ScottWalter_historical_7023,94998,pin
+471,ScottWalter,The Bride of Lammermoor,historical,early19,M,BR,ScottWalter_historical_471,128216,extra
+1377,ScottWalter,The Talisman,historical,early19,M,BR,ScottWalter_historical_1377,129601,extra
+1460,ScottWalter,The Black Dwarf,historical,early19,M,BR,ScottWalter_historical_1460,58607,extra
+5365,ChurchillWinston,Richard Carvel,historical,late,M,US,ChurchillWinston_historical_5365,25808,pin
+388,ChurchillWinston,The Crossing,historical,late,M,US,ChurchillWinston_historical_388,207685,extra
+50906,ChurchillWinston,Savrola: A Tale of the Revolution in Laurania,historical,late,M,US,ChurchillWinston_historical_50906,57526,extra
+73,CraneStephen,Red Badge of Courage,historical,late,M,US,CraneStephen_historical_73,46904,pin
+447,CraneStephen,Maggie: A Girl of the Streets,historical,late,M,US,CraneStephen_historical_447,22850,extra
+2364,CraneStephen,Active Service,historical,late,M,US,CraneStephen_historical_2364,77994,extra
+6979,CraneStephen,"The Little Regiment, and Other Episodes of the American Civi",historical,late,M,US,CraneStephen_historical_6979,30401,extra
+903,DoyleArthur,The White Company,historical,late,M,BR,DoyleArthur_historical_903,151238,pin
+1896,WeymanStanley,Under the Red Robe,historical,late,M,BR,WeymanStanley_historical_1896,64908,pin
+2041,WeymanStanley,The House of the Wolf: A Romance,historical,late,M,BR,WeymanStanley_historical_2041,56700,extra
+11918,WeymanStanley,The Castle Inn,historical,late,M,BR,WeymanStanley_historical_11918,110413,extra
+24020,EliotGeorge,Romola,historical,victorian,F,BR,EliotGeorge_historical_24020,229821,pin
+5274,YongeCharlotte,Chaplet of Pearls,historical,victorian,F,BR,YongeCharlotte_historical_5274,182688,pin
+49850,AinsworthWilliam,Tower of London,historical,victorian,M,BR,AinsworthWilliam_historical_49850,187432,pin
+2866,AinsworthWilliam,Windsor Castle,historical,victorian,M,BR,AinsworthWilliam_historical_2866,116056,extra
+11082,AinsworthWilliam,Old Saint Paul's: A Tale of the Plague and the Fire,historical,victorian,M,BR,AinsworthWilliam_historical_11082,194962,extra
+15493,AinsworthWilliam,The Lancashire Witches: A Romance of Pendle Forest,historical,victorian,M,BR,AinsworthWilliam_historical_15493,232962,extra
+840,BlackmoreRD,Lorna Doone,historical,victorian,M,BR,BlackmoreRD_historical_840,273017,pin
+6824,BlackmoreRD,Mary Anerley: A Yorkshire Tale,historical,victorian,M,BR,BlackmoreRD_historical_6824,199899,extra
+7112,BlackmoreRD,"Erema; Or, My Father's Sin",historical,victorian,M,BR,BlackmoreRD_historical_7112,166759,extra
+7435,BlackmoreRD,Springhaven: A Tale of the Great War,historical,victorian,M,BR,BlackmoreRD_historical_7435,201860,extra
+98,DickensCharles,Tale of Two Cities,historical,victorian,M,BR,DickensCharles_historical_98,137529,pin
+6308,KingsleyCharles,Hypatia,historical,victorian,M,BR,KingsleyCharles_historical_6308,168989,pin
+1565,Lytton,Last Days of Pompeii,historical,victorian,M,BR,Lytton_historical_1565,151719,pin
+1396,Lytton,"Rienzi, the Last of the Roman Tribunes",historical,victorian,M,BR,Lytton_historical_1396,184507,extra
+1951,Lytton,The Coming Race,historical,victorian,M,BR,Lytton_historical_1951,52756,extra
+1366,ReadeCharles,Cloister and the Hearth,historical,victorian,M,BR,ReadeCharles_historical_1366,280457,pin
+1342,AustenJane,Pride and Prejudice,realist,early19,F,BR,AustenJane_realist_1342,128195,pin
+161,AustenJane,Sense and Sensibility,realist,early19,F,BR,AustenJane_realist_161,120500,pin
+141,AustenJane,Mansfield Park,realist,early19,F,BR,AustenJane_realist_141,161085,pin
+105,AustenJane,Persuasion,realist,early19,F,BR,AustenJane_realist_105,83886,extra
+121,AustenJane,Northanger Abbey,realist,early19,F,BR,AustenJane_realist_121,78027,extra
+158,AustenJane,Emma,realist,early19,F,BR,AustenJane_realist_158,161516,extra
+6053,BurneyFanny,Evelina,realist,early19,F,BR,BurneyFanny_realist_6053,156296,pin
+40619,BurneyFanny,"Camilla; or, A Picture of Youth",realist,early19,F,BR,BurneyFanny_realist_40619,358078,extra
+1473,EdgeworthMaria,The Absentee,realist,early19,F,BR,EdgeworthMaria_realist_1473,103906,pin
+1424,EdgeworthMaria,Castle Rackrent,realist,early19,F,BR,EdgeworthMaria_realist_1424,45733,pin
+2129,EdgeworthMaria,"Murad the Unlucky, and Other Tales",realist,early19,F,BR,EdgeworthMaria_realist_2129,47865,extra
+3655,EdgeworthMaria,"The Parent's Assistant; Or, Stories for Children",realist,early19,F,BR,EdgeworthMaria_realist_3655,171179,extra
+34470,EdgeworthMaria,The Blue Jar Story Book,realist,early19,F,BR,EdgeworthMaria_realist_34470,25057,extra
+12669,FerrierSusan,Marriage,realist,early19,F,BR,FerrierSusan_realist_12669,160929,pin
+76018,SedgwickCatharine,Hope Leslie,realist,early19,F,US,SedgwickCatharine_realist_76018,66390,pin
+31832,SedgwickCatharine,"The Travellers: A Tale, Designed for Young People.",realist,early19,F,US,SedgwickCatharine_realist_31832,28110,extra
+1310,GaltJohn,Annals of the Parish,realist,early19,M,BR,GaltJohn_realist_1310,65909,pin
+1296,GaltJohn,The Provost,realist,early19,M,BR,GaltJohn_realist_1296,55404,pin
+1384,GaltJohn,"The Ayrshire Legatees; Or, The Pringle Family",realist,early19,M,BR,GaltJohn_realist_1384,50076,extra
+30749,GaltJohn,"Ringan Gilhaize, or, The Covenanters",realist,early19,M,BR,GaltJohn_realist_30749,164417,extra
+44573,GaltJohn,"The Entail; or, The Lairds of Grippy",realist,early19,M,BR,GaltJohn_realist_44573,155937,extra
+21331,MorierJames,Hajji Baba,realist,early19,M,BR,MorierJames_realist_21331,186251,pin
+32071,MorierJames,The Banished: A Swabian Historical Tale,realist,early19,M,BR,MorierJames_realist_32071,141477,extra
+9909,PeacockThomasLove,Nightmare Abbey,realist,early19,M,BR,PeacockThomasLove_realist_9909,27427,pin
+966,PeacockThomasLove,Maid Marian,realist,early19,M,BR,PeacockThomasLove_realist_966,36279,extra
+2075,PeacockThomasLove,Crotchet Castle,realist,early19,M,BR,PeacockThomasLove_realist_2075,38163,extra
+12803,PeacockThomasLove,Headlong Hall,realist,early19,M,BR,PeacockThomasLove_realist_12803,29154,extra
+24,CatherWilla,O Pioneers,realist,late,F,US,CatherWilla_realist_24,56794,pin
+242,CatherWilla,My Antonia,realist,late,F,US,CatherWilla_realist_242,82851,pin
+44,CatherWilla,The Song of the Lark,realist,late,F,US,CatherWilla_realist_44,154597,extra
+94,CatherWilla,Alexander's Bridge,realist,late,F,US,CatherWilla_realist_94,29304,extra
+2369,CatherWilla,One of Ours,realist,late,F,US,CatherWilla_realist_2369,125933,extra
+160,ChopinKate,The Awakening,realist,late,F,US,ChopinKate_realist_160,65020,pin
+23810,ChopinKate,At Fault,realist,late,F,US,ChopinKate_realist_23810,59170,extra
+46650,ChopinKate,Bayou Folk,realist,late,F,US,ChopinKate_realist_46650,59434,extra
+63025,ChopinKate,A Night in Acadie,realist,late,F,US,ChopinKate_realist_63025,68230,extra
+367,JewettSarah,Pointed Firs,realist,late,F,US,JewettSarah_realist_367,42516,pin
+24822,JewettSarah,The Queen's Twin and Other Stories,realist,late,F,US,JewettSarah_realist_24822,48100,extra
+26407,JewettSarah,"An Arrow in a Sunbeam, and Other Tales",realist,late,F,US,JewettSarah_realist_26407,33489,extra
+27923,JewettSarah,Betty Leicester: A Story For Girls,realist,late,F,US,JewettSarah_realist_27923,56814,extra
+1441,SchreinerOlive,African Farm,realist,late,F,BR,SchreinerOlive_realist_1441,102906,pin
+1431,SchreinerOlive,Trooper Peter Halket of Mashonaland,realist,late,F,BR,SchreinerOlive_realist_1431,25105,extra
+1439,SchreinerOlive,Dreams,realist,late,F,BR,SchreinerOlive_realist_1439,19712,extra
+24898,WardHumphry,Robert Elsmere,realist,late,F,BR,WardHumphry_realist_24898,288558,pin
+13728,WardHumphry,Marcella,realist,late,F,BR,WardHumphry_realist_13728,249060,pin
+8076,WardHumphry,The History of David Grieve,realist,late,F,BR,WardHumphry_realist_8076,286795,extra
+9087,WardHumphry,Eleanor,realist,late,F,BR,WardHumphry_realist_9087,147668,extra
+9507,WardHumphry,"The Coryston Family
+A Novel",realist,late,F,BR,WardHumphry_realist_9507,86359,extra
+284,WhartonEdith,House of Mirth,realist,late,F,US,WhartonEdith_realist_284,132856,pin
+541,WhartonEdith,Age of Innocence,realist,late,F,US,WhartonEdith_realist_541,102025,pin
+4517,WhartonEdith,Ethan Frome,realist,late,F,US,WhartonEdith_realist_4517,35574,pin
+166,WhartonEdith,Summer,realist,late,F,US,WhartonEdith_realist_166,57508,extra
+267,WhartonEdith,The Touchstone,realist,late,F,US,WhartonEdith_realist_267,27336,extra
+283,WhartonEdith,The Reef,realist,late,F,US,WhartonEdith_realist_283,99111,extra
+5247,BennettArnold,Old Wives' Tale,realist,late,M,BR,BennettArnold_realist_5247,217228,pin
+2813,BennettArnold,The Grand Babylon Hôtel,realist,late,M,BR,BennettArnold_realist_2813,69063,extra
+4734,BennettArnold,The Grim Smile of the Five Towns,realist,late,M,BR,BennettArnold_realist_4734,63243,extra
+10658,BennettArnold,Hilda Lessways,realist,late,M,BR,BennettArnold_realist_10658,106869,extra
+233,DreiserTheodore,Sister Carrie,realist,late,M,US,DreiserTheodore_realist_233,159668,pin
+1840,DreiserTheodore,The Financier: A Novel,realist,late,M,US,DreiserTheodore_realist_1840,198295,extra
+3629,DreiserTheodore,The Titan,realist,late,M,US,DreiserTheodore_realist_3629,195152,extra
+1709,GissingGeorge,New Grub Street,realist,late,M,BR,GissingGeorge_realist_1709,190064,pin
+4313,GissingGeorge,The Odd Women,realist,late,M,BR,GissingGeorge_realist_4313,141182,pin
+4297,GissingGeorge,Eve's Ransom,realist,late,M,BR,GissingGeorge_realist_4297,54901,extra
+4298,GissingGeorge,The Paying Guest,realist,late,M,BR,GissingGeorge_realist_4298,27028,extra
+110,HardyThomas,Tess of the d'Urbervilles,realist,late,M,BR,HardyThomas_realist_110,153197,pin
+27,HardyThomas,Far from the Madding Crowd,realist,late,M,BR,HardyThomas_realist_27,140756,pin
+143,HardyThomas,Mayor of Casterbridge,realist,late,M,BR,HardyThomas_realist_143,118201,pin
+122,HardyThomas,The Return of the Native,realist,late,M,BR,HardyThomas_realist_122,144636,extra
+153,HardyThomas,Jude the Obscure,realist,late,M,BR,HardyThomas_realist_153,148413,extra
+224,HardyThomas,A pair of blue eyes,realist,late,M,BR,HardyThomas_realist_224,132971,extra
+154,HowellsWilliam,Silas Lapham,realist,late,M,US,HowellsWilliam_realist_154,129374,pin
+8203,HowellsWilliam,A Modern Instance,realist,late,M,US,HowellsWilliam_realist_8203,156535,pin
+2462,HowellsWilliam,Doña Perfecta,realist,late,M,US,HowellsWilliam_realist_2462,75554,extra
+3051,HowellsWilliam,An Open-Eyed Conspiracy; An Idyl of Saratoga,realist,late,M,US,HowellsWilliam_realist_3051,39403,extra
+3362,HowellsWilliam,The Kentons,realist,late,M,US,HowellsWilliam_realist_3362,78086,extra
+2870,JamesHenry,Washington Square,realist,late,M,US,JamesHenry_realist_2870,65127,pin
+19717,JamesHenry,The Bostonians,realist,late,M,US,JamesHenry_realist_19717,79581,pin
+177,JamesHenry,The American,realist,late,M,US,JamesHenry_realist_177,136349,pin
+176,JamesHenry,Roderick Hudson,realist,late,M,US,JamesHenry_realist_176,133590,extra
+178,JamesHenry,Confidence,realist,late,M,US,JamesHenry_realist_178,77505,extra
+179,JamesHenry,The Europeans,realist,late,M,US,JamesHenry_realist_179,60200,extra
+165,NorrisFrank,McTeague,realist,late,M,US,NorrisFrank_realist_165,113489,pin
+268,NorrisFrank,The Octopus : A Story of California,realist,late,M,US,NorrisFrank_realist_268,196851,extra
+321,NorrisFrank,Moran of the Lady Letty,realist,late,M,US,NorrisFrank_realist_321,44285,extra
+401,NorrisFrank,Blix,realist,late,M,US,NorrisFrank_realist_401,51861,extra
+514,AlcottLouisa,Little Women,realist,victorian,F,US,AlcottLouisa_realist_514,190627,pin
+2787,AlcottLouisa,An Old-Fashioned Girl,realist,victorian,F,US,AlcottLouisa_realist_2787,102336,pin
+163,AlcottLouisa,Flower Fables,realist,victorian,F,US,AlcottLouisa_realist_163,34238,extra
+2726,AlcottLouisa,Eight Cousins,realist,victorian,F,US,AlcottLouisa_realist_2726,72951,extra
+2786,AlcottLouisa,Jack and Jill,realist,victorian,F,US,AlcottLouisa_realist_2786,93039,extra
+969,BronteAnne,Tenant of Wildfell,realist,victorian,F,BR,BronteAnne_realist_969,172224,pin
+767,BronteAnne,Agnes Grey,realist,victorian,F,BR,BronteAnne_realist_767,69066,pin
+1260,BronteCharlotte,Jane Eyre,realist,victorian,F,BR,BronteCharlotte_realist_1260,188191,pin
+9182,BronteCharlotte,Villette,realist,victorian,F,BR,BronteCharlotte_realist_9182,195779,pin
+30486,BronteCharlotte,Shirley,realist,victorian,F,BR,BronteCharlotte_realist_30486,218114,pin
+1028,BronteCharlotte,The Professor,realist,victorian,F,BR,BronteCharlotte_realist_1028,89335,extra
+73858,BronteCharlotte,"The twelve adventurers, and other stories",realist,victorian,F,BR,BronteCharlotte_realist_73858,49434,extra
+768,BronteEmily,Wuthering Heights,realist,victorian,F,BR,BronteEmily_realist_768,118804,pin
+2351,Craik,John Halifax,realist,victorian,F,BR,Craik_realist_2351,178781,pin
+496,Craik,The Little Lame Prince,realist,victorian,F,BR,Craik_realist_496,45865,extra
+13461,Craik,Mistress and Maid: A Household Story,realist,victorian,F,BR,Craik_realist_13461,110732,extra
+14373,Craik,A Noble Life,realist,victorian,F,BR,Craik_realist_14373,67571,extra
+145,EliotGeorge,Middlemarch,realist,victorian,F,BR,EliotGeorge_realist_145,321900,pin
+6688,EliotGeorge,Mill on the Floss,realist,victorian,F,BR,EliotGeorge_realist_6688,212767,pin
+507,EliotGeorge,Adam Bede,realist,victorian,F,BR,EliotGeorge_realist_507,221340,pin
+4276,GaskellElizabeth,North and South,realist,victorian,F,BR,GaskellElizabeth_realist_4276,185428,pin
+2153,GaskellElizabeth,Mary Barton,realist,victorian,F,BR,GaskellElizabeth_realist_2153,162396,pin
+394,GaskellElizabeth,Cranford,realist,victorian,F,BR,GaskellElizabeth_realist_394,72216,pin
+4274,GaskellElizabeth,Wives and Daughters,realist,victorian,F,BR,GaskellElizabeth_realist_4274,272561,pin
+4275,GaskellElizabeth,Ruth,realist,victorian,F,BR,GaskellElizabeth_realist_4275,161963,pin
+2324,GaskellElizabeth,A House to Let,realist,victorian,F,BR,GaskellElizabeth_realist_2324,34710,extra
+2522,GaskellElizabeth,A Dark Night's Work,realist,victorian,F,BR,GaskellElizabeth_realist_2522,67424,extra
+2524,GaskellElizabeth,My Lady Ludlow,realist,victorian,F,BR,GaskellElizabeth_realist_2524,78413,extra
+41286,OliphantMrs,Miss Marjoribanks,realist,victorian,F,BR,OliphantMrs_realist_41286,206741,pin
+42013,OliphantMrs,Salem Chapel,realist,victorian,F,BR,OliphantMrs_realist_42013,81466,pin
+10049,OliphantMrs,Old Lady Mary: A Story of the Seen and the Unseen,realist,victorian,F,BR,OliphantMrs_realist_10049,27347,extra
+10050,OliphantMrs,A Little Pilgrim: Stories of the Seen and the Unseen,realist,victorian,F,BR,OliphantMrs_realist_10050,26753,extra
+10052,OliphantMrs,"The Open Door, and the Portrait.
+Stories of the Seen and the",realist,victorian,F,BR,OliphantMrs_realist_10052,35631,extra
+203,StoweHarriet,Uncle Tom,realist,victorian,F,US,StoweHarriet_realist_203,187298,pin
+2486,StoweHarriet,Queer Little Folks,realist,victorian,F,US,StoweHarriet_realist_2486,21836,extra
+10723,StoweHarriet,Betty's Bright Idea; Deacon Pitkin's Farm; and the First Chr,realist,victorian,F,US,StoweHarriet_realist_10723,27866,extra
+11214,StoweHarriet,The Garies and Their Friends,realist,victorian,F,US,StoweHarriet_realist_11214,130072,extra
+18689,WarnerSusan,"Wide, Wide World",realist,victorian,F,US,WarnerSusan_realist_18689,252973,pin
+8874,WarnerSusan,Queechy,realist,victorian,F,US,WarnerSusan_realist_8874,279134,extra
+16918,WarnerSusan,Hills of the Shatemuc,realist,victorian,F,US,WarnerSusan_realist_16918,192555,extra
+17800,WarnerSusan,Wych Hazel,realist,victorian,F,US,WarnerSusan_realist_17800,144695,extra
+2505,YongeCharlotte,Heir of Redclyffe,realist,victorian,F,BR,YongeCharlotte_realist_2505,237005,pin
+766,DickensCharles,David Copperfield,realist,victorian,M,BR,DickensCharles_realist_766,361748,pin
+1400,DickensCharles,Great Expectations,realist,victorian,M,BR,DickensCharles_realist_1400,187829,pin
+730,DickensCharles,Oliver Twist,realist,victorian,M,BR,DickensCharles_realist_730,161101,pin
+1023,DickensCharles,Bleak House,realist,victorian,M,BR,DickensCharles_realist_1023,360009,pin
+821,DickensCharles,Dombey and Son,realist,victorian,M,BR,DickensCharles_realist_821,361981,pin
+3760,DisraeliBenjamin,Sybil,realist,victorian,M,BR,DisraeliBenjamin_realist_3760,159165,pin
+7412,DisraeliBenjamin,"Coningsby; Or, The New Generation",realist,victorian,M,BR,DisraeliBenjamin_realist_7412,160298,extra
+7816,DisraeliBenjamin,The Voyage of Captain Popanilla,realist,victorian,M,BR,DisraeliBenjamin_realist_7816,33524,extra
+8374,KingsleyCharles,Alton Locke,realist,victorian,M,BR,KingsleyCharles_realist_8374,189302,pin
+1684,MeredithGeorge,The Egoist,realist,victorian,M,BR,MeredithGeorge_realist_1684,187866,pin
+4465,MeredithGeorge,Diana of the Crossways,realist,victorian,M,BR,MeredithGeorge_realist_4465,33445,pin
+4492,MeredithGeorge,Farina,realist,victorian,M,BR,MeredithGeorge_realist_4492,34599,extra
+4493,MeredithGeorge,The Case of General Ople and Lady Camper,realist,victorian,M,BR,MeredithGeorge_realist_4493,19943,extra
+4494,MeredithGeorge,The Tale of Chloe: An Episode in the History of Beau Beamish,realist,victorian,M,BR,MeredithGeorge_realist_4494,23149,extra
+57685,ReadeCharles,Griffith Gaunt,realist,victorian,M,BR,ReadeCharles_realist_57685,142263,pin
+599,ThackerayWilliam,Vanity Fair,realist,victorian,M,BR,ThackerayWilliam_realist_599,304664,pin
+897,ThackerayWilliam,The Rose and the Ring,realist,victorian,M,BR,ThackerayWilliam_realist_897,29969,extra
+1933,ThackerayWilliam,The History of Samuel Titmarsh and the Great Hoggarty Diamon,realist,victorian,M,BR,ThackerayWilliam_realist_1933,50163,extra
+619,TrollopeAnthony,The Warden,realist,victorian,M,BR,TrollopeAnthony_realist_619,72171,pin
+2432,TrollopeAnthony,Barchester Towers,realist,victorian,M,BR,TrollopeAnthony_realist_2432,197841,pin
+3166,TrollopeAnthony,Doctor Thorne,realist,victorian,M,BR,TrollopeAnthony_realist_3166,218130,pin
+3045,TrollopeAnthony,Last Chronicle of Barset,realist,victorian,M,BR,TrollopeAnthony_realist_3045,346526,pin
+18000,TrollopeAnthony,Phineas Finn,realist,victorian,M,BR,TrollopeAnthony_realist_18000,266137,pin
+2158,TrollopeAnthony,The Prime Minister,realist,victorian,M,BR,TrollopeAnthony_realist_2158,283515,extra
+2860,TrollopeAnthony,Framley Parsonage,realist,victorian,M,BR,TrollopeAnthony_realist_2860,211562,extra
+3622,TrollopeAnthony,The Duke's Children,realist,victorian,M,BR,TrollopeAnthony_realist_3622,224414,extra

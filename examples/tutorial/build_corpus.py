@@ -16,8 +16,10 @@ from __future__ import annotations
 import gzip
 import os
 import re
+import shutil
 import sys
 import time
+import unicodedata
 import urllib.request
 
 import pandas as pd
@@ -32,6 +34,54 @@ CATALOG_URL = "https://www.gutenberg.org/cache/epub/feeds/pg_catalog.csv.gz"
 
 MIN_TOKENS = 17000  # drop editions too short to sample sensibly
 UA = {"User-Agent": "pystylo-tutorial-corpus"}
+
+# pass 2 pulls up to this many extra novels from each single-genre author already pinned
+EXTRA_PER_AUTHOR = 3
+# auto-pulled items that turned out not to be novels: plays, verse, essays/memoir,
+# and multi-author anthologies mis-attributed to a single author. Excluded by id.
+DROP_IDS = {
+    318,    # London, John Barleycorn (memoir)
+    323,    # Kipling, Verses 1889-1896 (poetry)
+    790,    # Wilde, Lady Windermere's Fan (play)
+    844,    # Wilde, The Importance of Being Earnest (play)
+    1463,   # Gissing, The Private Papers of Henry Ryecroft (essays)
+    1831,   # Thackeray, The Lock and Key Library (multi-author anthology)
+    1852,   # Lytton, Lucile (verse novel)
+    2038,   # Weyman, The Lock and Key Library (multi-author anthology)
+    2043,   # Poe, The Lock and Key Library (multi-author anthology)
+    3490,   # Barrie, The Admirable Crichton (play)
+    4021,   # Barrie, Dear Brutus (play)
+    5319,   # Grahame, Pagan Papers (essays)
+    5397,   # Churchill, Dr. Jonathan (play)
+    6039,   # Hope, Stories by English Authors (multi-author anthology)
+    7487,   # Disraeli, Count Alarcos; a Tragedy (verse play)
+    14717,  # Dreiser, Twelve Men (biographical non-fiction)
+    19551,  # Carroll, Alice ... Retold in Words of One Syllable (adaptation, not Carroll)
+}
+# titles to skip in the auto-extra pass (collections, non-fiction, verse, fragments)
+JUNK_RE = (r"\bvolume\b|\bvol\b|\bvol\.|\bworks\b|complete|poems|poetry|poetical|"
+           r"\bverse\b|letters|essays|\bessay\b|memoir|biograph|correspondence|"
+           r"\bplays\b|dramatic|selected|anthology|tales and novels|collected|"
+           r"\bdiary\b|journal|sketches|speeches|posthumous|\blife of\b|miscellan")
+
+
+def fold(s):
+    """Strip accents so 'Bronte' matches catalogue 'Brontë'."""
+    return "".join(c for c in unicodedata.normalize("NFKD", str(s))
+                   if not unicodedata.combining(c))
+
+
+def author_key(match):
+    """A person-unique key, so the three Brontes don't collapse into one author."""
+    return re.sub(r"[^A-Za-z0-9]", "", fold(match))
+
+
+def norm_title(t):
+    """Loose title key for de-duplicating editions within one author."""
+    t = re.split(r"[:;(]", fold(t).lower())[0]
+    t = re.sub(r"[^a-z0-9 ]", " ", t)
+    t = re.sub(r"\b(the|a|an)\b", " ", t)
+    return re.sub(r"\s+", " ", t).strip()
 
 # Each entry: (author_regex, title_substring, genre, period, gender, nationality, force_id)
 # period: early19 (1800-40) / victorian (1841-85) / late (1886-1920)
@@ -176,6 +226,34 @@ PINS = [
     ("Rinehart, Mary Roberts", "Circular Staircase", "adventure", "late", "F", "US", None),
     ("Meade, L. T.", "Diary of a Doctor", "adventure", "late", "F", "BR", None),
     ("Green, Anna Katharine", "That Affair Next Door", "adventure", "late", "F", "US", None),
+    # ===================== ROUND 3: deepen Victorian realist (the weak gender cell) =====================
+    # female Victorian realist
+    ("Bronte, Charlotte", "Jane Eyre", "realist", "victorian", "F", "BR", None),
+    ("Bronte, Charlotte", "Villette", "realist", "victorian", "F", "BR", None),
+    ("Bronte, Charlotte", "Shirley", "realist", "victorian", "F", "BR", None),
+    ("Bronte, Anne", "Tenant of Wildfell", "realist", "victorian", "F", "BR", None),
+    ("Bronte, Anne", "Agnes Grey", "realist", "victorian", "F", "BR", None),
+    ("Bronte, Emily", "Wuthering Heights", "realist", "victorian", "F", "BR", None),
+    ("Gaskell, Elizabeth", "Wives and Daughters", "realist", "victorian", "F", "BR", None),
+    ("Gaskell, Elizabeth", "Ruth", "realist", "victorian", "F", "BR", None),
+    ("Oliphant, Mrs.", "Salem Chapel", "realist", "victorian", "F", "BR", None),
+    ("Yonge, Charlotte", "Heir of Redclyffe", "realist", "victorian", "F", "BR", None),
+    ("Craik", "John Halifax", "realist", "victorian", "F", "BR", None),
+    # male Victorian realist
+    ("Meredith, George", "The Egoist", "realist", "victorian", "M", "BR", None),
+    ("Meredith, George", "Diana of the Crossways", "realist", "victorian", "M", "BR", None),
+    ("Disraeli, Benjamin", "Sybil", "realist", "victorian", "M", "BR", None),
+    ("Reade, Charles", "Griffith Gaunt", "realist", "victorian", "M", "BR", None),
+    ("Kingsley, Charles", "Alton Locke", "realist", "victorian", "M", "BR", None),
+    ("Trollope, Anthony", "Last Chronicle of Barset", "realist", "victorian", "M", "BR", None),
+    ("Trollope, Anthony", "Phineas Finn", "realist", "victorian", "M", "BR", None),
+    ("Dickens, Charles", "Bleak House", "realist", "victorian", "M", "BR", None),
+    ("Dickens, Charles", "Dombey and Son", "realist", "victorian", "M", "BR", None),
+    # decouple late-realist nationality + a little more early19 depth
+    ("Norris, Frank", "McTeague", "realist", "late", "M", "US", None),
+    ("Ward, Humphry", "Marcella", "realist", "late", "F", "BR", None),
+    ("Galt, John", "The Provost", "realist", "early19", "M", "BR", None),
+    ("Ferrier, Susan", "The Inheritance", "realist", "early19", "F", "BR", None),
 ]
 
 START_RE = re.compile(r"\*\*\*\s*START OF (?:THE|THIS) PROJECT GUTENBERG EBOOK.*?\*\*\*",
@@ -189,14 +267,16 @@ def load_catalog():
     df = pd.read_csv(CATALOG, dtype=str).fillna("")
     df = df[(df["Type"] == "Text") & (df["Language"] == "en")].copy()
     df["Text#"] = pd.to_numeric(df["Text#"], errors="coerce")
+    df["AF"] = df["Authors"].map(lambda s: fold(s).lower())  # accent-folded for matching
+    df["TF"] = df["Title"].map(lambda s: fold(s).lower())
     return df
 
 
 def resolve(df, author, title, force_id):
     if force_id is not None:
         return int(force_id)
-    m = df[df["Authors"].str.contains(re.escape(author), case=False)
-           & df["Title"].str.contains(re.escape(title), case=False)]
+    af, tf = fold(author).lower(), fold(title).lower()
+    m = df[df["AF"].str.contains(re.escape(af)) & df["TF"].str.contains(re.escape(tf))]
     if m.empty:
         return None
     return int(m.sort_values("Text#").iloc[0]["Text#"])
@@ -249,16 +329,47 @@ def main():
     if "--report" in sys.argv:
         coverage(pd.read_csv(META_PATH))
         return
+    import pystylo
     os.makedirs(RAW_DIR, exist_ok=True)
+    if os.path.isdir(CORPUS_DIR):           # slugs change with the keying scheme; rebuild clean
+        shutil.rmtree(CORPUS_DIR)
     os.makedirs(CORPUS_DIR, exist_ok=True)
     df = load_catalog()
 
     rows, misses, shorts = [], [], []
     seen_ids = set()
+    used_titles = {}       # author_key -> {norm_title}
+    author_genres = {}     # author_key -> {genre}
+    author_info = {}       # author_key -> (match, period, gender, nat)
+
+    def add_book(bid, akey, title, genre, period, gender, nat, source):
+        if bid in DROP_IDS:
+            return None
+        raw = fetch_raw(bid)
+        if raw is None:
+            return None
+        ntok = len(pystylo.tokenize(clean(raw)))
+        if ntok < MIN_TOKENS:
+            shorts.append((akey, title[:28], ntok))
+            return None
+        body = clean(raw)
+        slug = f"{akey}_{genre}_{bid}"
+        with gzip.open(os.path.join(CORPUS_DIR, slug + ".txt.gz"), "wt", encoding="utf-8") as fh:
+            fh.write(body)
+        rows.append({"id": bid, "author": akey, "title": title[:60], "genre": genre,
+                     "period": period, "gender": gender, "nat": nat,
+                     "slug": slug, "tokens": ntok, "source": source})
+        seen_ids.add(bid)
+        used_titles.setdefault(akey, set()).add(norm_title(title))
+        return ntok
+
+    # ---- pass 1: the pinned, hand-chosen titles ----
     for author, title, genre, period, gender, nat, fid in PINS:
+        akey = author_key(author)
+        author_genres.setdefault(akey, set()).add(genre)
+        author_info[akey] = (author, period, gender, nat)
+        tag = f"{akey}/{title[:26]}"
         bid = resolve(df, author, title, fid)
-        last = author.split(",")[0].replace(" ", "").replace(".", "")
-        tag = f"{last}/{title[:28]}"
         if bid is None:
             misses.append(tag)
             print(f"MISS   {tag}")
@@ -266,35 +377,43 @@ def main():
         if bid in seen_ids:
             print(f"DUP    {tag} -> {bid} (skip)")
             continue
-        raw = fetch_raw(bid)
-        if raw is None:
-            misses.append(tag)
-            continue
-        body = clean(raw)
-        import pystylo
-        ntok = len(pystylo.tokenize(body))
-        if ntok < MIN_TOKENS:
-            shorts.append((tag, ntok))
-            print(f"SHORT  {tag} -> {bid} ({ntok} tok, dropped)")
-            continue
-        seen_ids.add(bid)
-        slug = f"{last}_{genre}_{bid}"
-        with gzip.open(os.path.join(CORPUS_DIR, slug + ".txt.gz"), "wt", encoding="utf-8") as fh:
-            fh.write(body)
-        rows.append({"id": bid, "author": last, "title": title, "genre": genre,
-                     "period": period, "gender": gender, "nat": nat,
-                     "slug": slug, "tokens": ntok})
-        print(f"OK     {tag} -> {bid} ({ntok} tok)")
+        ntok = add_book(bid, akey, title, genre, period, gender, nat, "pin")
+        print((f"OK     {tag} -> {bid} ({ntok} tok)") if ntok else f"SHORT  {tag} -> {bid}")
         time.sleep(0.3)
+
+    # ---- pass 2: more novels from the SAME authors (single-genre authors only,
+    #      so the auto-tag stays clean; genre-spanning authors are skipped) ----
+    for akey, genres in list(author_genres.items()):
+        if len(genres) != 1:
+            continue
+        genre = next(iter(genres))
+        match, period, gender, nat = author_info[akey]
+        af = fold(match).lower()
+        cand = df[df["AF"].str.contains(re.escape(af))
+                  & ~df["TF"].str.contains(JUNK_RE)
+                  & df["LoCC"].str.contains("P")].sort_values("Text#")
+        want = EXTRA_PER_AUTHOR
+        for _, c in cand.iterrows():
+            if want <= 0:
+                break
+            bid = int(c["Text#"])
+            if bid in seen_ids or norm_title(c["Title"]) in used_titles.get(akey, set()):
+                continue
+            ntok = add_book(bid, akey, c["Title"], genre, period, gender, nat, "extra")
+            if ntok:
+                print(f"EXTRA  {akey}/{c['Title'][:30]} -> {bid} ({ntok} tok)")
+                want -= 1
+                time.sleep(0.3)
 
     out = pd.DataFrame(rows).sort_values(["genre", "period", "gender", "author"])
     out.to_csv(META_PATH, index=False)
     print("\n==================== SUMMARY ====================")
-    print("kept:", len(out), " misses:", len(misses), " shorts:", len(shorts))
+    print("kept:", len(out),
+          " pins:", int((out.source == "pin").sum()),
+          " extras:", int((out.source == "extra").sum()),
+          " misses:", len(misses), " shorts:", len(shorts))
     if misses:
         print("MISSES:", misses)
-    if shorts:
-        print("SHORTS:", shorts)
     coverage(out)
 
 
