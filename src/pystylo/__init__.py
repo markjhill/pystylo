@@ -16,6 +16,7 @@ from .corpus import (
     tokenize,
 )
 from .distances import DISTANCES, distance_matrix, distances_from_matrices
+from .encoding import EncodingReport, change_encoding, check_encoding
 from .frequencies import (
     cull,
     frequency_table,
@@ -58,6 +59,9 @@ __all__ = [
     "load_corpus",
     "corpus_from_texts",
     "sample_corpus",
+    "check_encoding",
+    "change_encoding",
+    "EncodingReport",
     "frequency_table",
     "select_mfw",
     "cull",

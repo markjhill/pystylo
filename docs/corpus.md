@@ -79,6 +79,22 @@ are ported verbatim from stylo 0.7.71. Mirrors `stylo.pronouns`.
 !!! note "R stylo reference"
     `?delete.stop.words`, `?stylo.pronouns`
 
+## `check_encoding(corpus_dir, *, pattern="*.txt")` / `change_encoding(corpus_dir, out_dir, *, to="utf-8", from_encoding=None, pattern="*.txt")`
+
+Corpus encoding hygiene, mirroring stylo's `check.encoding` / `change.encoding`.
+`check_encoding` guesses each file's encoding and returns an `EncodingReport`
+(`.per_file`, `.dominant`, `.consistent`, `.outliers`). `change_encoding` rewrites a
+folder into `out_dir` using encoding `to`, guessing the source per file unless
+`from_encoding` is given; it never overwrites in place and preserves line breaks.
+
+Detection uses [`charset-normalizer`](https://pypi.org/project/charset-normalizer/)
+when installed (`pip install pystylo[encoding]`), with a BOM / UTF-8 / Latin-1
+fallback otherwise, so results are behavioural rather than bit-identical to stylo's
+`readr::guess_encoding`.
+
+!!! note "R stylo reference"
+    `?check.encoding`, `?change.encoding`
+
 ## The `Corpus` object
 
 A dataclass wrapping `texts: Dict[str, List[str]]` (document name → token list), with

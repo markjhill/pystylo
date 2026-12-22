@@ -9,8 +9,8 @@ with `?topic` or in the
 | R stylo (`?topic`) | pystylo | Status | Notes |
 |---|---|:--:|---|
 | `assign.plot.colors` | (internal) | 🟡 | colouring by class is automatic in the plots |
-| `change.encoding` | — | ⬜ | use Python's `codecs`/`str.encode` |
-| `check.encoding` | — | ⬜ | |
+| `change.encoding` | `change_encoding` | ✅ | re-encode a corpus folder |
+| `check.encoding` | `check_encoding` | ✅ | guess encodings (via charset-normalizer) |
 | `classify` | `classify` | ✅ | all five methods |
 | `crossv` | `cross_validate` | 🟡 | LOO / stratified k-fold; stylo's scheme differs |
 | `define.plot.area` | (internal) | 🟡 | handled by matplotlib |
@@ -66,7 +66,7 @@ with `?topic` or in the
 
 The main functional gaps are: **`stylo.network`** (consensus
 networks / Gephi export), **`parse.pos.tags`**, **`imposters.optimize`**,
-**`plot.sample.size`** / **`samplesize.penalize`**, the encoding
-helpers, and the bundled example datasets (`galbraith`, `lee`, `novels`). The non-Delta
+**`plot.sample.size`** / **`samplesize.penalize`**, and the bundled example
+datasets (`galbraith`, `lee`, `novels`). The non-Delta
 classifiers and the Imposters method wrap scikit-learn, so they reproduce stylo's
 behaviour but not its exact numbers (R uses `class`, `e1071` and `pamr`).
