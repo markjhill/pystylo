@@ -82,9 +82,14 @@ Slide a window (`slice_size`, step `slice_size - slice_overlap`) over a single t
 and classify each window against the training set — stylo's `rolling.classify`. Returns
 a per-window table of predictions (and, for Delta, nearest-class distances).
 
+### `rolling_delta(training, test_text, ...)`
+
+A thin convenience over `rolling_classify` with `method="delta"`, for the older
+Delta-only rolling analysis (stylo's `rolling.delta`). Returns the same per-window
+DataFrame; `distance` may be any Delta-family measure.
+
 !!! note "R stylo reference"
-    `?rolling.classify`. For the older Delta-only rolling analysis (`?rolling.delta`),
-    use `rolling_classify(..., method="delta")`.
+    `?rolling.classify`, `?rolling.delta`.
 
 ## `imposters(test, reference, ...)`
 

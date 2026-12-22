@@ -49,7 +49,7 @@ with `?topic` or in the
 | `performance.measures` | `performance_measures` / `ClassificationResult.performance` | ✅ | precision/recall/F + macro averages |
 | `plot.sample.size` | `plot_sample_size` | ✅ | accuracy/diversity vs sample size |
 | `rolling.classify` | `rolling_classify` | ✅ | |
-| `rolling.delta` | `rolling_classify(method="delta")` | 🟡 | no dedicated function |
+| `rolling.delta` | `rolling_delta` | ✅ | convenience over `rolling_classify` |
 | `samplesize.penalize` | `sample_size_penalize` | ✅ | Monte-Carlo sample-size diagnostic (Delta) |
 | `stylo` | `stylo` | ✅ | data pipeline + plots |
 | `stylo.default.settings` | (keyword args) | 🟡 | no settings object; pass arguments |

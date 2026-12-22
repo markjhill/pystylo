@@ -433,6 +433,37 @@ def rolling_classify(
     )
 
 
+def rolling_delta(
+    training: CorpusArg,
+    test_text: Union[str, List[str]],
+    *,
+    slice_size: int = 5000,
+    slice_overlap: int = 0,
+    mfw_max: int = 100,
+    distance: str = "delta",
+    culling_min: float = 0,
+    culling_max: float = 100,
+    mfw_list_cutoff: int = 5000,
+    analyzed_features: str = "w",
+    ngram_size: int = 1,
+    lang: str = "English.all",
+    preserve_case: bool = False,
+) -> pd.DataFrame:
+    """Rolling Delta: slide a window over ``test_text`` and attribute each window
+    by nearest-neighbour Delta. A thin convenience over
+    :func:`rolling_classify` with ``method="delta"`` (stylo's historical
+    ``rolling.delta``); ``distance`` may be any Delta-family measure. Returns the
+    same per-window DataFrame as :func:`rolling_classify`.
+    """
+    return rolling_classify(
+        training, test_text,
+        slice_size=slice_size, slice_overlap=slice_overlap, mfw_max=mfw_max,
+        distance=distance, method="delta", culling_min=culling_min, culling_max=culling_max,
+        mfw_list_cutoff=mfw_list_cutoff, analyzed_features=analyzed_features,
+        ngram_size=ngram_size, lang=lang, preserve_case=preserve_case,
+    )
+
+
 def imposters(
     test: Union[str, List[str], Mapping[str, str]],
     reference: CorpusArg,

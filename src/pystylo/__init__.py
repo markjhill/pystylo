@@ -37,6 +37,7 @@ from .classification import (
     imposters_optimize,
     performance_measures,
     rolling_classify,
+    rolling_delta,
 )
 from .plotting import plot_cv_accuracy, plot_dendrogram, plot_mds, plot_pca
 from .samplesize import SampleSizeResult, plot_sample_size, sample_size_penalize
@@ -86,6 +87,7 @@ __all__ = [
     "classify",
     "cross_validate",
     "rolling_classify",
+    "rolling_delta",
     "imposters",
     "imposters_optimize",
     "ImpostersOptimization",
