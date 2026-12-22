@@ -35,6 +35,7 @@ markdown_extensions:
 nav:
   - Home: index.md
   - Coverage vs R stylo: coverage.md
+  - Case studies: case-studies.md
   - Reference:
       - Corpus & tokenisation: corpus.md
       - Frequencies: frequencies.md
