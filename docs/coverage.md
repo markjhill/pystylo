@@ -64,7 +64,10 @@ with `?topic` or in the
 
 ## Not yet ported
 
-The only remaining functional gap is **`parse.pos.tags`** (POS-tag extraction),
-deferred to avoid a heavy tagging dependency. The non-Delta
-classifiers and the Imposters method wrap scikit-learn, so they reproduce stylo's
-behaviour but not its exact numbers (R uses `class`, `e1071` and `pamr`).
+The one remaining analysis not ported is **`parse.pos.tags`** (POS-tag extraction),
+deferred to avoid a heavy tagging dependency. The GUIs (`gui.stylo` / `gui.classify`
+/ `gui.oppose`) are not reproduced panel-for-panel — pystylo has one combined `gui`
+and you call `oppose` directly — but every underlying analysis is available as a
+function. The non-Delta classifiers and the Imposters method wrap scikit-learn, so
+they reproduce stylo's behaviour but not its exact numbers (R uses `class`, `e1071`
+and `pamr`).
