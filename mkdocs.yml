@@ -43,4 +43,5 @@ nav:
       - Analyses & plots: analysis.md
       - Classification: classification.md
       - Contrastive analysis (Zeta): contrastive.md
+      - Datasets: datasets.md
       - GUI: gui.md

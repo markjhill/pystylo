@@ -22,20 +22,20 @@ with `?topic` or in the
 | `dist.minmax` | `distance_matrix("minmax")` | ✅ | |
 | `dist.simple` | `distance_matrix("eder.simple")` | ✅ | Eder's Simple Delta |
 | `dist.wurzburg` | `distance_matrix("wurzburg")` | ✅ | Cosine Delta |
-| `galbraith` | — | ⬜ | bundled example dataset |
+| `galbraith` | `load_galbraith` | ✅ | bundled frequency table |
 | `gui.classify` | `gui` | 🟡 | one combined panel |
 | `gui.oppose` | — | ⬜ | call `oppose` directly |
 | `gui.stylo` | `gui` / `build_gui` | 🟡 | one combined panel |
 | `imposters` | `imposters` | ✅ | |
 | `imposters.optimize` | `imposters_optimize` | ✅ | tunes p1/p2 via c@1 (behavioural) |
-| `lee` | — | ⬜ | bundled example dataset |
+| `lee` | `load_lee` | ✅ | bundled frequency table |
 | `load.corpus` | `load_corpus` | ✅ | |
 | `load.corpus.and.parse` | `load_corpus` | ✅ | load + tokenise in one step |
 | `make.frequency.list` | `rank_features` | ✅ | |
 | `make.ngrams` | `make_ngrams` | ✅ | |
 | `make.samples` | `sample_corpus` | ✅ | |
 | `make.table.of.frequencies` | `frequency_table` / `table_for_features` | ✅ | |
-| `novels` | — | ⬜ | bundled example dataset |
+| `novels` | `load_novels` | ✅ | bundled public-domain texts |
 | `oppose` | `oppose` | ✅ | word-selection stage |
 | `parse.corpus` | `corpus_from_texts` / `load_corpus` | ✅ | |
 | `parse.pos.tags` | — | ⬜ | POS-tag extraction |
@@ -64,7 +64,7 @@ with `?topic` or in the
 
 ## Not yet ported
 
-The main functional gaps are: **`parse.pos.tags`** and the bundled example
-datasets (`galbraith`, `lee`, `novels`). The non-Delta
+The only remaining functional gap is **`parse.pos.tags`** (POS-tag extraction),
+deferred to avoid a heavy tagging dependency. The non-Delta
 classifiers and the Imposters method wrap scikit-learn, so they reproduce stylo's
 behaviour but not its exact numbers (R uses `class`, `e1071` and `pamr`).

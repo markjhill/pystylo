@@ -57,6 +57,7 @@ from .contrastive import (
     zeta_craig,
     zeta_eder,
 )
+from .datasets import load_galbraith, load_lee, load_novels
 from .gui import build_gui, gui
 
 __version__ = "0.1.0.dev0"
@@ -116,6 +117,9 @@ __all__ = [
     "zeta_craig",
     "zeta_eder",
     "zeta_chisquare",
+    "load_galbraith",
+    "load_lee",
+    "load_novels",
     "gui",
     "build_gui",
 ]

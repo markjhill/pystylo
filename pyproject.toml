@@ -45,6 +45,7 @@ Issues = "https://github.com/markjhill/pystylo/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/pystylo"]
+artifacts = ["src/pystylo/data/**/*.gz"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
