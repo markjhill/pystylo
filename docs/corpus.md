@@ -6,7 +6,7 @@ fixed-length samples, and removing stop words / pronouns.
 !!! note "R stylo reference"
     `?load.corpus`, `?load.corpus.and.parse`, `?parse.corpus`, `?txt.to.words`,
     `?txt.to.words.ext`, `?txt.to.features`, `?make.ngrams`, `?make.samples`,
-    `?delete.stop.words`, `?stylo.pronouns`
+    `?delete.markup`, `?delete.stop.words`, `?stylo.pronouns`
 
 ## `load_corpus(directory, *, pattern="*.txt", encoding="utf-8", **tok)`
 
@@ -18,11 +18,11 @@ file names without extension; files are read in sorted order. `**tok` are the
 
 Build a `Corpus` from a `{name: raw_text}` mapping. Mirrors `parse.corpus`.
 
-## `tokenize(text, *, lang="English.all", preserve_case=False, features="w", ngram_size=1)`
+## `tokenize(text, *, lang="English.all", preserve_case=False, features="w", ngram_size=1, markup="plain")`
 
 Turn a raw string into a list of feature tokens. `features` is `"w"` (words) or `"c"`
 (characters); `ngram_size` groups consecutive tokens; `preserve_case=False` folds to
-lower case (stylo's default).
+lower case (stylo's default); `markup` strips XML/TEI/HTML first (see `delete_markup`).
 
 The default `lang="English.all"` matches stylo, whose `corpus.lang = NULL` default
 resolves to `English.all`: intra-word hyphens (`fellow-citizens`, `vice-president`) and
@@ -34,6 +34,17 @@ see `validation/federalist`, where it flipped a borderline paper.
 !!! note "R stylo reference"
     `?txt.to.words` (plain rule, used by `"English"`), `?txt.to.words.ext`
     (`English.all` / `English.contr`), `?txt.to.features`.
+
+## `delete_markup(text, markup_type="plain")`
+
+Strip markup from raw text before tokenising, mirroring stylo's `delete.markup`.
+`markup_type` is one of `"plain"` (no-op), `"xml"`, `"xml.drama"`, `"xml.notitles"`
+or `"html"`. For the XML modes the TEI header is dropped (through `</teiHeader>`),
+`<note>…</note>` is removed, then all tags; `xml.drama` also removes
+`<speaker>…</speaker>` and `xml.notitles` also removes `<head>…</head>`. For `"html"`
+the preamble through the `<body` line is dropped, anchors (`<a href…>…</a>`) are
+removed, then all tags. Pass raw file text (newlines intact), or set `markup=` on
+`tokenize` / `load_corpus` to apply it inline.
 
 ## `make_ngrams(tokens, n, *, features="w")`
 

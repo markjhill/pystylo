@@ -14,7 +14,7 @@ with `?topic` or in the
 | `classify` | `classify` | ✅ | all five methods |
 | `crossv` | `cross_validate` | 🟡 | LOO / stratified k-fold; stylo's scheme differs |
 | `define.plot.area` | (internal) | 🟡 | handled by matplotlib |
-| `delete.markup` | — | ⬜ | strip HTML/XML before loading |
+| `delete.markup` | `delete_markup` | ✅ | strip HTML/XML/TEI before loading |
 | `delete.stop.words` | `delete_stop_words` | ✅ | |
 | `dist.cosine` | `distance_matrix("cosine")` | ✅ | |
 | `dist.delta` (`dist.argamon`, `dist.eder`) | `distance_matrix("delta"/"argamon"/"eder")` | ✅ | |
@@ -66,7 +66,7 @@ with `?topic` or in the
 
 The main functional gaps are: **`stylo.network`** (consensus
 networks / Gephi export), **`parse.pos.tags`**, **`imposters.optimize`**,
-**`plot.sample.size`** / **`samplesize.penalize`**, **`delete.markup`**, the encoding
+**`plot.sample.size`** / **`samplesize.penalize`**, the encoding
 helpers, and the bundled example datasets (`galbraith`, `lee`, `novels`). The non-Delta
 classifiers and the Imposters method wrap scikit-learn, so they reproduce stylo's
 behaviour but not its exact numbers (R uses `class`, `e1071` and `pamr`).

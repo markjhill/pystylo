@@ -64,6 +64,61 @@ def _split_words(text: str, lang: str) -> List[str]:
     return [t for t in tokens if set(t) != {"-"}]
 
 
+#: Markup modes accepted by :func:`delete_markup` (stylo's ``delete.markup``).
+MARKUP_TYPES = ("plain", "xml", "xml.drama", "xml.notitles", "html")
+
+_TEIHEADER_RE = re.compile(r"</tei[Hh]eader>")
+_SPEAKER_RE = re.compile(r"<speaker>.*?</speaker>", re.DOTALL)
+_NOTE_RE = re.compile(r"<note.*?</note>", re.DOTALL)
+_HEAD_RE = re.compile(r"<head.*?</head>", re.DOTALL)
+_ANCHOR_RE = re.compile(r"<a href.*?/a>", re.DOTALL)
+_ANY_TAG_RE = re.compile(r"<.*?>", re.DOTALL)
+
+
+def delete_markup(text: str, markup_type: str = "plain") -> str:
+    """Strip XML/TEI or HTML markup from raw text before tokenising, mirroring
+    stylo's ``delete.markup``.
+
+    ``markup_type`` is one of :data:`MARKUP_TYPES`:
+
+    * ``"plain"`` — return the text unchanged;
+    * ``"xml"`` — drop everything through a ``</teiHeader>`` line, then remove
+      ``<note>…</note>`` blocks and all remaining tags;
+    * ``"xml.drama"`` — as ``"xml"`` plus removing ``<speaker>…</speaker>``;
+    * ``"xml.notitles"`` — as ``"xml.drama"`` plus removing ``<head>…</head>``;
+    * ``"html"`` — drop everything through a ``<body`` line, then remove anchor
+      (``<a href…>…</a>``) blocks and all remaining tags.
+
+    The header/body preamble is dropped by line (through the first match), as in
+    stylo, so pass the raw file text (newlines intact).
+    """
+    if markup_type not in MARKUP_TYPES:
+        raise ValueError(f"markup_type must be one of {MARKUP_TYPES}")
+    if markup_type == "plain":
+        return text
+
+    lines = text.split("\n")
+    if markup_type in ("xml", "xml.drama", "xml.notitles"):
+        hit = next((i for i, ln in enumerate(lines) if _TEIHEADER_RE.search(ln)), None)
+        if hit is not None:
+            lines = lines[hit + 1:]
+        s = " ".join(lines)
+        if markup_type in ("xml.drama", "xml.notitles"):
+            s = _SPEAKER_RE.sub("", s)
+        s = _NOTE_RE.sub("", s)
+        if markup_type == "xml.notitles":
+            s = _HEAD_RE.sub("", s)
+        return _ANY_TAG_RE.sub("", s)
+
+    # html
+    hit = next((i for i, ln in enumerate(lines) if "<body" in ln), None)
+    if hit is not None:
+        lines = lines[hit + 1:]
+    s = " ".join(lines)
+    s = _ANCHOR_RE.sub("", s)
+    return _ANY_TAG_RE.sub("", s)
+
+
 def tokenize(
     text: str,
     *,
@@ -71,13 +126,17 @@ def tokenize(
     preserve_case: bool = False,
     features: str = "w",
     ngram_size: int = 1,
+    markup: str = "plain",
 ) -> List[str]:
     """Turn a raw string into a list of feature tokens.
 
     Parameters follow stylo: ``features`` is ``"w"`` (words) or ``"c"``
     (characters); ``ngram_size`` groups consecutive tokens; ``preserve_case``
-    keeps capitalisation (stylo default is to fold to lower case).
+    keeps capitalisation (stylo default is to fold to lower case); ``markup``
+    strips XML/TEI/HTML markup first (see :func:`delete_markup`).
     """
+    if markup != "plain":
+        text = delete_markup(text, markup)
     if not preserve_case:
         text = text.lower()
 
