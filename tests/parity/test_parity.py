@@ -35,6 +35,7 @@ MEASURE_MAP = {
     "dist.euclidean": "euclidean",
     "dist.manhattan": "manhattan",
     "dist.minmax": "minmax",
+    "dist.entropy": "entropy",
 }
 
 

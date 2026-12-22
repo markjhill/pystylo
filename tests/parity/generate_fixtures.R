@@ -39,7 +39,7 @@ write.csv(freqs, file = file.path(out_dir, sprintf("freq_table_mfw%d.csv", MFW))
 # Note: dist.simple is Eder's Simple Delta.
 stylo_measures <- c(
   "dist.delta", "dist.argamon", "dist.eder", "dist.simple",
-  "dist.wurzburg", "dist.cosine", "dist.minmax"
+  "dist.wurzburg", "dist.cosine", "dist.minmax", "dist.entropy"
 )
 for (m in stylo_measures) {
   res <- tryCatch({

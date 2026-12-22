@@ -18,7 +18,7 @@ with `?topic` or in the
 | `delete.stop.words` | `delete_stop_words` | ✅ | |
 | `dist.cosine` | `distance_matrix("cosine")` | ✅ | |
 | `dist.delta` (`dist.argamon`, `dist.eder`) | `distance_matrix("delta"/"argamon"/"eder")` | ✅ | |
-| `dist.entropy` | — | ⬜ | Entropy Distance |
+| `dist.entropy` | `distance_matrix("entropy")` | ✅ | Entropy Distance |
 | `dist.minmax` | `distance_matrix("minmax")` | ✅ | |
 | `dist.simple` | `distance_matrix("eder.simple")` | ✅ | Eder's Simple Delta |
 | `dist.wurzburg` | `distance_matrix("wurzburg")` | ✅ | Cosine Delta |
@@ -64,7 +64,7 @@ with `?topic` or in the
 
 ## Not yet ported
 
-The main functional gaps are: **`dist.entropy`**, **`stylo.network`** (consensus
+The main functional gaps are: **`stylo.network`** (consensus
 networks / Gephi export), **`parse.pos.tags`**, **`imposters.optimize`**,
 **`plot.sample.size`** / **`samplesize.penalize`**, **`delete.markup`**, the encoding
 helpers, and the bundled example datasets (`galbraith`, `lee`, `novels`). The non-Delta

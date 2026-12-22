@@ -31,10 +31,7 @@ z-scored form `z`. Used by the classifier, which controls scaling itself.
 | `canberra` | base R `dist()` | no | R's zero-column rescaling convention |
 | `euclidean` | base R `dist()` | no | |
 | `manhattan` | base R `dist()` | no | |
+| `entropy` | `dist.entropy` | no | Entropy Distance (Manhattan on entropy-normalised log frequencies) |
 
 `canonical_measure(name)` resolves aliases; `uses_zscores(name)` reports whether a
 measure operates on z-scores.
-
-!!! warning "Not yet ported"
-    `dist.entropy` (Entropy Distance) is not implemented. See
-    [Coverage vs R stylo](coverage.md).

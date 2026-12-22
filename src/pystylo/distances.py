@@ -37,6 +37,7 @@ _ALIASES = {
     "euclidean": "euclidean", "dist.euclidean": "euclidean",
     "manhattan": "manhattan", "dist.manhattan": "manhattan",
     "minmax": "minmax", "dist.minmax": "minmax",
+    "entropy": "entropy", "dist.entropy": "entropy",
 }
 
 #: Measures that run on z-scores; the rest run on raw relative frequencies.
@@ -98,6 +99,21 @@ def _canberra_R(X: np.ndarray) -> np.ndarray:
     return out
 
 
+def _entropy(X: np.ndarray) -> np.ndarray:
+    """Entropy Distance, matching stylo's ``dist.entropy``.
+
+    stylo column-normalises ``X + 1`` over documents to a per-feature
+    distribution ``A``; takes each feature's entropy ``H_f = -sum_d A log A``;
+    forms ``B[d, f] = log(X[d, f] + 2) / H_f``; and returns the Manhattan
+    distance between the document rows of ``B``.
+    """
+    col = (X + 1.0).sum(axis=0)           # per-feature column totals
+    A = (X + 1.0) / col                   # each feature column sums to 1 over docs
+    H = -(A * np.log(A)).sum(axis=0)      # per-feature entropy
+    B = np.log(X + 2.0) / H
+    return squareform(pdist(B, metric="cityblock"))
+
+
 def _minmax(X: np.ndarray) -> np.ndarray:
     m = X.shape[0]
     out = np.zeros((m, m))
@@ -139,6 +155,8 @@ def distances_from_matrices(measure: str, raw: np.ndarray, z: np.ndarray) -> np.
         return _canberra_R(raw)
     if key == "minmax":
         return _minmax(raw)
+    if key == "entropy":
+        return _entropy(raw)
     raise ValueError(f"unhandled measure {key!r}")  # pragma: no cover
 
 
