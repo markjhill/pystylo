@@ -161,5 +161,24 @@ writeLines(as.character(MFW_EA), file.path(out_dir, "MFW_EA.txt"))
 cat("English.all fixtures ok (top features:",
     paste(head(freq_list_ea, 8), collapse = ", "), ")\n")
 
+# ---------------------------------------------------------------------------
+# performance.measures: per-class precision/recall/F + macro averages on a
+# fixed predicted/expected vector (multi-class, with one never-predicted class).
+# ---------------------------------------------------------------------------
+pm_expected  <- c("A", "A", "A", "A", "B", "B", "B", "C", "C", "C")
+pm_predicted <- c("A", "A", "A", "B", "B", "B", "C", "C", "A", "C")
+pm <- performance.measures(pm_predicted, pm_expected)
+write.csv(
+  data.frame(class = names(pm$precision),
+             precision = as.numeric(pm$precision),
+             recall = as.numeric(pm$recall),
+             f = as.numeric(pm$f)),
+  file.path(out_dir, "performance_per_class.csv"), row.names = FALSE)
+write.csv(
+  data.frame(metric = c("accuracy", "avg.precision", "avg.recall", "avg.f"),
+             value = c(pm$accuracy, pm$avg.precision, pm$avg.recall, pm$avg.f)),
+  file.path(out_dir, "performance_summary.csv"), row.names = FALSE)
+cat("performance.measures  ok\n")
+
 writeLines(as.character(MFW), file.path(out_dir, "MFW.txt"))
 cat("Fixtures written to", out_dir, "\n")

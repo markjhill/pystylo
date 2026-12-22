@@ -46,7 +46,7 @@ with `?topic` or in the
 | `perform.naivebayes` | `classify(method="naivebayes")` | ✅ | scikit-learn `GaussianNB` |
 | `perform.nsc` | `classify(method="nsc")` | ✅ | scikit-learn `NearestCentroid` |
 | `perform.svm` | `classify(method="svm")` | ✅ | scikit-learn `SVC` |
-| `performance.measures` | `ClassificationResult` | 🟡 | accuracy + confusion; no standalone P/R/F1 |
+| `performance.measures` | `performance_measures` / `ClassificationResult.performance` | ✅ | precision/recall/F + macro averages |
 | `plot.sample.size` | — | ⬜ | |
 | `rolling.classify` | `rolling_classify` | ✅ | |
 | `rolling.delta` | `rolling_classify(method="delta")` | 🟡 | no dedicated function |

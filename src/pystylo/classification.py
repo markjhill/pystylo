@@ -68,6 +68,69 @@ class ClassificationResult:
             f"accuracy={self.accuracy:.3f}, distance={self.params.get('distance')!r})"
         )
 
+    def performance(self, f_beta: float = 1.0) -> "PerformanceMeasures":
+        """Per-class precision/recall/F and their macro averages, mirroring
+        stylo's ``performance.measures`` (see :func:`performance_measures`)."""
+        return performance_measures(self.predicted, self.expected, f_beta=f_beta)
+
+
+@dataclass
+class PerformanceMeasures:
+    """Precision/recall/F per class plus macro averages and overall accuracy,
+    mirroring stylo's ``performance.measures`` return value."""
+
+    precision: pd.Series
+    recall: pd.Series
+    f: pd.Series
+    accuracy: float
+    avg_precision: float
+    avg_recall: float
+    avg_f: float
+
+
+def performance_measures(predicted, expected, f_beta: float = 1.0) -> PerformanceMeasures:
+    """Classification performance, faithful to stylo's ``performance.measures``.
+
+    Over the sorted union of classes in ``predicted`` and ``expected``:
+    precision = diag / column sums (per predicted class), recall = diag / row
+    sums (per expected class), and ``F`` is the F-beta score (0 where
+    precision + recall == 0). Averages are unweighted (macro) means over classes.
+    ``predicted`` and ``expected`` are paired per sample; if both are Series they
+    are aligned on ``predicted``'s index.
+    """
+    if isinstance(predicted, pd.Series) and isinstance(expected, pd.Series):
+        expected = expected.reindex(predicted.index)
+        pred = predicted.astype(str).tolist()
+        exp = expected.astype(str).tolist()
+    else:
+        pred = [str(x) for x in predicted]
+        exp = [str(x) for x in expected]
+    if len(pred) != len(exp):
+        raise ValueError("predicted and expected must have the same length")
+
+    classes = sorted(set(pred) | set(exp))
+    cm = pd.crosstab(pd.Series(exp), pd.Series(pred)).reindex(
+        index=classes, columns=classes, fill_value=0
+    )
+    diag = np.diag(cm.values).astype(float)
+    col = cm.values.sum(axis=0).astype(float)  # per predicted class
+    row = cm.values.sum(axis=1).astype(float)  # per expected class
+    with np.errstate(divide="ignore", invalid="ignore"):
+        precision = np.where(col == 0, 0.0, diag / col)
+        recall = np.where(row == 0, 0.0, diag / row)
+        denom = (f_beta ** 2) * precision + recall
+        f = np.where(precision + recall == 0, 0.0,
+                     (1 + f_beta ** 2) * precision * recall / denom)
+    f = np.nan_to_num(f)
+    accuracy = float(np.mean([p == e for p, e in zip(pred, exp)])) if pred else 0.0
+    P = pd.Series(precision, index=classes)
+    R = pd.Series(recall, index=classes)
+    F = pd.Series(f, index=classes)
+    return PerformanceMeasures(
+        precision=P, recall=R, f=F, accuracy=accuracy,
+        avg_precision=float(P.mean()), avg_recall=float(R.mean()), avg_f=float(F.mean()),
+    )
+
 
 @dataclass
 class CVResult:

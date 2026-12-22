@@ -29,9 +29,11 @@ from .analysis import StyloResult, stylo
 from .classification import (
     ClassificationResult,
     CVResult,
+    PerformanceMeasures,
     classify,
     cross_validate,
     imposters,
+    performance_measures,
     rolling_classify,
 )
 from .plotting import plot_cv_accuracy, plot_dendrogram, plot_mds, plot_pca
@@ -77,6 +79,8 @@ __all__ = [
     "imposters",
     "ClassificationResult",
     "CVResult",
+    "performance_measures",
+    "PerformanceMeasures",
     "plot_dendrogram",
     "plot_pca",
     "plot_mds",

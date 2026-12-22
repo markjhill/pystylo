@@ -31,6 +31,19 @@ so they match stylo in behaviour but not bit-for-bit — stylo uses `class`, `e1
 Returns a `ClassificationResult` with `predicted`, `expected`, `accuracy`,
 `confusion_matrix`, and (for Delta) the `distance_table`, `ranking` and `scores`.
 
+### Performance measures
+
+```python
+pm = result.performance(f_beta=1.0)           # or
+pm = pystylo.performance_measures(predicted, expected, f_beta=1.0)
+```
+
+`performance_measures` (and the `ClassificationResult.performance` shortcut) ports
+stylo's `performance.measures`: per-class `precision` (diag / column sums), `recall`
+(diag / row sums) and F-beta `f` over the sorted union of classes, plus `accuracy` and
+the unweighted macro averages `avg_precision` / `avg_recall` / `avg_f`. Parity-verified
+against R stylo.
+
 !!! note "R stylo reference"
     `?classify` and the `perform.*` method pages. The feature-prep defaults mirror
     stylo: ranking from the training set only, culling applied, no cross-set z-scoring.

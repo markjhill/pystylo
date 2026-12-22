@@ -112,6 +112,29 @@ def test_classify_delta_distance_table_matches():
     )
 
 
+def test_performance_measures_match():
+    per_path = os.path.join(FIX, "performance_per_class.csv")
+    sum_path = os.path.join(FIX, "performance_summary.csv")
+    if not (os.path.exists(per_path) and os.path.exists(sum_path)):
+        pytest.skip("performance.measures fixtures absent")
+    # Same predicted/expected vectors as generate_fixtures.R.
+    expected = ["A", "A", "A", "A", "B", "B", "B", "C", "C", "C"]
+    predicted = ["A", "A", "A", "B", "B", "B", "C", "C", "A", "C"]
+    pm = pystylo.performance_measures(predicted, expected)
+
+    per = pd.read_csv(per_path).set_index("class").sort_index()
+    for cls in per.index:
+        assert np.isclose(pm.precision[cls], per.loc[cls, "precision"], atol=1e-9)
+        assert np.isclose(pm.recall[cls], per.loc[cls, "recall"], atol=1e-9)
+        assert np.isclose(pm.f[cls], per.loc[cls, "f"], atol=1e-9)
+
+    summ = dict(zip(*pd.read_csv(sum_path).values.T))
+    assert np.isclose(pm.accuracy, summ["accuracy"], atol=1e-9)
+    assert np.isclose(pm.avg_precision, summ["avg.precision"], atol=1e-9)
+    assert np.isclose(pm.avg_recall, summ["avg.recall"], atol=1e-9)
+    assert np.isclose(pm.avg_f, summ["avg.f"], atol=1e-9)
+
+
 def test_classify_delta_predictions_match():
     path = os.path.join(FIX, "classify_delta_predicted.csv")
     if not os.path.exists(path):
