@@ -12,9 +12,14 @@ get a set of numbers that behaves like a fingerprint. Those numbers let us ask
 whether two texts resemble each other, and later whether some label we care
 about (who wrote a text, when, in what genre) can be read off the style.
 
+The approach has a long history. The best known early example is the study by
+Mosteller and Wallace (1964) of the disputed *Federalist Papers*, which showed
+that the rate of ordinary words such as "upon" and "while" could point to an
+author. Modern work in the field is surveyed by Stamatatos (2009).
+
 This first notebook stays small. We take a single sentence and turn it into
 numbers by hand, so that nothing later feels like magic. By the end we will have
-built one row of data, then a small table, which is exactly the shape every
+built one row of data and then a small table, which is the same shape every
 later step uses.
 
 **How to use this notebook.** Run the cells from top to bottom. On Google Colab,
@@ -30,7 +35,7 @@ inside the repository needs no setup.
 
 
 ```python
-# Setup (needed on Colab; harmless locally).
+# Setup (needed on Colab; harmless locally). Install pystylo if it is missing.
 import sys, subprocess
 try:
     import pystylo
@@ -55,7 +60,7 @@ is done by `tokenize`.
 sentence = ("It is a truth universally acknowledged, that a single man in "
             "possession of a good fortune, must be in want of a wife.")
 
-tokens = pystylo.tokenize(sentence)
+tokens = pystylo.tokenize(sentence)   # split the sentence into a list of word tokens
 tokens
 ```
 
@@ -90,8 +95,8 @@ tokens
 
 Notice what `tokenize` did for us. It lowercased the text, split it on spaces
 and punctuation, and returned a plain list of word tokens with the commas and
-the full stop removed. "Token" just means one occurrence of a word. The same
-word can appear several times, and each appearance is its own token.
+the full stop removed. A "token" is one occurrence of a word. The same word can
+appear several times, and each appearance is its own token.
 
 By default `pystylo` tokenises English and keeps only word tokens. We can see
 how many tokens the sentence produced.
@@ -115,8 +120,8 @@ many times each word appears. Python's `Counter` does this directly.
 ```python
 from collections import Counter
 
-counts = Counter(tokens)
-counts.most_common(6)
+counts = Counter(tokens)      # a dictionary of word -> number of occurrences
+counts.most_common(6)         # the six commonest words in this sentence
 ```
 
 
@@ -142,7 +147,7 @@ taken up by each word.
 
 ```python
 total = len(tokens)
-rel = {word: n / total for word, n in counts.items()}
+rel = {word: n / total for word, n in counts.items()}   # share of the text per word
 
 for word in ["a", "of", "in", "fortune", "wife"]:
     print(f"{word:10} count={counts[word]}  relative={rel[word]:.3f}")
@@ -155,17 +160,17 @@ for word in ["a", "of", "in", "fortune", "wife"]:
     wife       count=1  relative=0.043
     
 
-So in this sentence the word "a" makes up about 12 percent of all tokens. If we
+So in this sentence the word "a" makes up about 12 per cent of all tokens. If we
 measured another text the same way, we could line the two up word by word and
 compare shares rather than raw counts.
 
-## 4. One row, then a small table
+## 4. Building a small table of features
 
 A single number is not a fingerprint. The fingerprint is the whole profile: the
 relative frequency of each of a chosen set of words. If we fix a short list of
 words and record each text's share of them, every text becomes one row of
-numbers over the same columns. That is exactly the kind of table the rest of the
-series uses.
+numbers over the same columns. That is the kind of table the rest of the series
+uses.
 
 Let us build it with three short passages by three different writers.
 
@@ -191,6 +196,7 @@ for name, text in passages.items():
     toks = pystylo.tokenize(text)
     counts = Counter(toks)
     n = len(toks)
+    # one row: the relative frequency of each feature word in this passage
     rows[name] = {w: counts.get(w, 0) / n for w in feature_words}
 
 table = pd.DataFrame(rows).T          # authors as rows, words as columns
@@ -288,6 +294,8 @@ The words that do the work above are what linguists call function words:
 articles, prepositions, conjunctions and pronouns. They carry little subject
 matter, we use them without thinking, and that is precisely why they are good
 for style. A writer's rate of "of" or "that" is a habit, not a choice of topic.
+Function words have been central to authorship work since Mosteller and Wallace,
+and their role is discussed directly by Kestemont (2014).
 
 Content words are the opposite: nouns, main verbs and adjectives such as
 "fortune", "whale" or "money". They tell us what a text is about. They are less
@@ -315,7 +323,14 @@ for word, n in Counter(pystylo.tokenize(passages["Austen"])).most_common(6):
 
 ## Where this goes next
 
-We now have the core move: text in, a row of word frequencies out. In part 2 we
-scale this up from three sentences to a library of several hundred novels, we
-measure how far apart their fingerprints are, and we start to see which texts
-group together and what those groups track.
+We now have the core idea: a text goes in, and a row of word frequencies comes
+out. In part 2 we scale this up from three sentences to a library of several
+hundred novels, we measure how far apart their fingerprints are, and we start to
+see which texts group together and what those groups track.
+
+## References
+
+- Mosteller, F. and Wallace, D. L. (1964). *Inference and Disputed Authorship: The Federalist*. Addison-Wesley.
+- Kestemont, M. (2014). "Function Words in Authorship Attribution: From Black Magic to Theory?". *Proceedings of the 3rd Workshop on Computational Linguistics for Literature*, 59-66. <https://aclanthology.org/W14-0908/>
+- Stamatatos, E. (2009). "A Survey of Modern Authorship Attribution Methods". *Journal of the American Society for Information Science and Technology* 60(3), 538-556. <https://doi.org/10.1002/asi.21001>
+- Eder, M., Rybicki, J. and Kestemont, M. (2016). "Stylometry with R: A Package for Computational Text Analysis". *The R Journal* 8(1), 107-121. <https://journal.r-project.org/archive/2016/RJ-2016-007/index.html>
